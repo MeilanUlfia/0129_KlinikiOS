@@ -8,7 +8,7 @@
 | Pembuat | Meilan Ulfia Nurfari'ah (20240140129) |
 | Platform | Android 7.0 (API 24) ke atas, Kotlin, Jetpack Compose |
 | Tema | UMKM |
-| Status | Penyusunan SRS, implementasi belum dimulai |
+| Status | Implementasi awal (setup project Android) |
 
 ---
 
@@ -42,7 +42,7 @@ Login memakai email dan kata sandi. Menu ditampilkan sesuai peran.
 
 Admin dapat mengubah biaya invoice dengan alasan, atau menghapus invoice sehingga status kembali Diadukan.
 
-## 5. Teknologi (rencana)
+## 5. Teknologi
 
 | Bagian | Teknologi |
 |---|---|
@@ -68,7 +68,7 @@ Admin dapat mengubah biaya invoice dengan alasan, atau menghapus invoice sehingg
 | Database | MySQL | Belum |
 | File storage lokal | Invoice Tersimpan | Belum |
 | UI Jetpack Compose | Seluruh halaman | Belum |
-| SRS | Bab 1–6 dan Appendix A | Proses |
+| SRS | Bab 1–6, Appendix A, dan diagram | Selesai |
 | README | Dokumen ini | Proses |
 
 ## 7. Matriks CRUDS
@@ -100,7 +100,7 @@ Diisi setelah implementasi (kebutuhan, `.env`, skema dan seed, menjalankan backe
 
 ## 10. Progress Mingguan (Weekly Progress)
 
-Linimasa pengerjaan berdasarkan riwayat pengerjaan dan commit. Tahap saat ini: penyusunan SRS.
+Linimasa pengerjaan berdasarkan riwayat pengerjaan dan commit. Tahap saat ini: implementasi awal.
 
 ### 🗓️ Minggu 1 (9 – 15 November 2026)
 
@@ -116,10 +116,19 @@ Linimasa pengerjaan berdasarkan riwayat pengerjaan dan commit. Tahap saat ini: p
 - **Repository dan README** (`57c5307`, `37a981c`): Pembuatan repository dan README awal.
 - **Finalisasi Rancangan**: 6 entitas beserta tipe data, 4 status pengaduan, aturan invoice, endpoint REST API, dan teknologi.
 - **SRS Bab 3–6** (v0.2): 8 fitur dengan 40 REQ, antarmuka, kebutuhan nonfungsional, relasi tabel, dan kamus data.
-- **Revisi SRS** (v1.0): Peringkasan, revisi Bab 4–5, kamus data, dan glosarium. *Diagram belum disisipkan.*
-- **Sinkronisasi README** (`hash commit ini`): README disesuaikan dengan SRS.
+- **Revisi SRS** (v1.0): Peringkasan, revisi Bab 4–5, kamus data, dan glosarium.
+- **Sinkronisasi README** (`e0aa111`): README disesuaikan dengan SRS.
 
-### 🗓️ Rencana Minggu 4
+### 🗓️ Minggu 4 (29 November – 6 Desember 2026)
 
-- Menyisipkan diagram SRS: use case, flowchart, activity diagram, RAT, dan ERD.
-- Setup project Android dan backend.
+- **Diagram SRS**: Use case dengan include dan extend ke Login, 34 activity diagram per operasi CRUDS, dan ERD notasi Chen.
+- **Finalisasi SRS** (v1.2): Penyesuaian Stimulus/Response per diagram dan pengumpulan SRS akhir.
+
+### 🗓️ Minggu 5 (7 – 13 Desember 2026)
+
+- **Setup Project Android** (`c95b3fe`): Project Jetpack Compose Klinik iOS (minSdk 24) beserta dependensi Navigation, ViewModel, Retrofit, kotlinx.serialization, OkHttp, DataStore, dan Coil sesuai SRS 4.3.
+
+### 🗓️ Rencana Minggu 6
+
+- Membuat skema database MySQL dan backend Express (autentikasi dan CRUDS data master).
+- Menyusun struktur folder Android sesuai pola praktikum (MVVM, Retrofit, navigasi).
