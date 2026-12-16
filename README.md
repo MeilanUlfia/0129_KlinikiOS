@@ -8,7 +8,8 @@
 | Pembuat | Meilan Ulfia Nurfari'ah (20240140129) |
 | Platform | Android 7.0 (API 24) ke atas, Kotlin, Jetpack Compose |
 | Tema | UMKM |
-| Status | Implementasi awal (setup project Android) |
+| Repo backend (API) | [0129_API_KlinikiOS](https://github.com/MeilanUlfia/0129_API_KlinikiOS) |
+| Status | Pengembangan (autentikasi) |
 
 ---
 
@@ -58,14 +59,14 @@ Admin dapat mengubah biaya invoice dengan alasan, atau menghapus invoice sehingg
 
 | Ketentuan | Rencana | Status |
 |---|---|---|
-| Login, register, JWT, refresh token | Splash, Login, Registrasi, endpoint auth | Belum |
-| Otorisasi berbasis peran | Menu per peran, backend menolak akses tanpa hak | Belum |
+| Login, register, JWT, refresh token | Splash, Login, Registrasi, endpoint auth | Proses (backend dan lapisan data Android selesai) |
+| Otorisasi berbasis peran | Menu per peran, backend menolak akses tanpa hak | Proses (pengecekan peran di backend selesai) |
 | Navigasi multi-halaman | Navigation Compose | Belum |
-| State management MVVM | ViewModel + Repository | Belum |
-| Minimal 4 entitas terhubung | 6 entitas (lihat bagian 8) | Belum |
+| State management MVVM | ViewModel + Repository | Proses (Repository dan ContainerApp selesai) |
+| Minimal 4 entitas terhubung | 6 entitas (lihat bagian 8) | Proses (skema database selesai) |
 | Minimal 5 fitur CRUDS | Perangkat, Layanan, Sparepart, Pengaduan, Invoice | Belum |
-| REST API dan JSON | Retrofit + kotlinx.serialization | Belum |
-| Database | MySQL | Belum |
+| REST API dan JSON | Retrofit + kotlinx.serialization | Proses (endpoint autentikasi selesai) |
+| Database | MySQL | Selesai |
 | File storage lokal | Invoice Tersimpan | Belum |
 | UI Jetpack Compose | Seluruh halaman | Belum |
 | SRS | Bab 1–6, Appendix A, dan diagram | Selesai |
@@ -96,11 +97,21 @@ Invoice menyimpan salinan harga, sehingga perubahan data master tidak mengubah i
 
 ## 9. Cara Menjalankan
 
-Diisi setelah implementasi (kebutuhan, `.env`, skema dan seed, menjalankan backend dan aplikasi, akun Admin demo).
+**Kebutuhan:** Android Studio, emulator Android 7.0 ke atas (diuji di Pixel 3a XL API 30), Node.js 24, dan MySQL 8 (Laragon).
+
+1. Jalankan backend dari repo [0129_API_KlinikiOS](https://github.com/MeilanUlfia/0129_API_KlinikiOS) sesuai README-nya (import database, isi `.env`, `npm install`, `npm run seed:admin`, `npm run dev`).
+2. Buka project ini di Android Studio, lalu tunggu Sync Gradle selesai.
+3. Jalankan aplikasi di emulator. Aplikasi mengakses backend di `http://10.0.2.2:3000/api/v1/` (diatur di `app/build.gradle.kts`).
+
+**Akun Admin demo:**
+
+| Email | Kata Sandi |
+|---|---|
+| admin@klinikios.com | Admin12345 |
 
 ## 10. Progress Mingguan (Weekly Progress)
 
-Linimasa pengerjaan berdasarkan riwayat pengerjaan dan commit. Tahap saat ini: implementasi awal.
+Berikut adalah linimasa pengembangan aplikasi mobile Klinik iOS berdasarkan riwayat pengerjaan dan git commit:
 
 ### 🗓️ Minggu 1 (9 – 15 November 2026)
 
@@ -128,7 +139,8 @@ Linimasa pengerjaan berdasarkan riwayat pengerjaan dan commit. Tahap saat ini: i
 
 - **Setup Project Android** (`c95b3fe`): Project Jetpack Compose Klinik iOS (minSdk 24) beserta dependensi Navigation, ViewModel, Retrofit, kotlinx.serialization, OkHttp, DataStore, dan Coil sesuai SRS 4.3.
 
-### 🗓️ Rencana Minggu 6
+### 🗓️ Minggu 6 (14 – 20 Desember 2026)
 
-- Membuat skema database MySQL dan backend Express (autentikasi dan CRUDS data master).
-- Menyusun struktur folder Android sesuai pola praktikum (MVVM, Retrofit, navigasi).
+- **Backend REST API** ([0129_API_KlinikiOS](https://github.com/MeilanUlfia/0129_API_KlinikiOS)): Skema database MySQL, setup Express, dan endpoint autentikasi (registrasi, login, refresh token, logout, profil).
+- **Konfigurasi Backend** (`60020a4`): Alamat backend sebagai `BASE_URL` di `build.gradle.kts`.
+- **Lapisan Data Autentikasi** (`098b6e4`, `3de27b4`, `b35669a`, `8122b80`, `53816ca`): DataPengguna, ServiceApiAuth, SesiLogin dengan DataStore, RepositoryAuth, dan ContainerApp dengan pembaruan token otomatis.
