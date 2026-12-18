@@ -28,6 +28,7 @@
 
     <!-- Pesan validasi registrasi -->
     <string name="error_nama">Nama lengkap harus 3–100 karakter</string>
+    <string name="error_nama_huruf">Nama lengkap hanya boleh berisi huruf dan spasi</string>
     <string name="error_email">Format email tidak valid</string>
     <string name="error_no_hp">Nomor HP harus diawali 08 dan terdiri dari 10–13 digit</string>
     <string name="error_kata_sandi">Kata sandi minimal 8 karakter dan harus berisi huruf dan angka</string>
