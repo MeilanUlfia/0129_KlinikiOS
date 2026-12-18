@@ -1,0 +1,26 @@
+package com.example.klinikios.viewmodel
+
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewmodel.CreationExtras
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.example.klinikios.repositori.AplikasiKlinikiOS
+
+// Mengambil objek aplikasi untuk mengakses container
+fun CreationExtras.aplikasiKlinikiOS(): AplikasiKlinikiOS = (
+        this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY]
+                as AplikasiKlinikiOS
+        )
+
+// Pembuat semua ViewModel
+object PenyediaViewModel {
+    val Factory = viewModelFactory {
+        initializer { SplashViewModel(aplikasiKlinikiOS().container.repositoryAuth) }
+
+        initializer { LoginViewModel(aplikasiKlinikiOS().container.repositoryAuth) }
+
+        initializer { RegistrasiViewModel(aplikasiKlinikiOS().container.repositoryAuth) }
+
+        initializer { ProfilViewModel(aplikasiKlinikiOS().container.repositoryAuth) }
+    }
+}
