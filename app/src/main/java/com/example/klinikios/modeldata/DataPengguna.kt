@@ -2,6 +2,7 @@ package com.example.klinikios.modeldata
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 
 // Format umum respons backend: { success, message, data }
 @Serializable
@@ -16,6 +17,19 @@ data class ResponseApi<T>(
 data class PesanError(
     val message: String = ""
 )
+
+// Mengambil isi "message" dari response error backend
+fun ambilPesanError(errorBody: String?): String? {
+    if (errorBody.isNullOrBlank()) return null
+    return try {
+        Json { ignoreUnknownKeys = true }
+            .decodeFromString(PesanError.serializer(), errorBody)
+            .message
+            .ifBlank { null }
+    } catch (e: Exception) {
+        null
+    }
+}
 
 // Nilai peran pengguna sesuai kolom peran di tabel pengguna
 object Peran {
