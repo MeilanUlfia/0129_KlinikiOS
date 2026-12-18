@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Jarak -->
+    <dimen name="padding_small">8dp</dimen>
+    <dimen name="padding_medium">16dp</dimen>
+    <dimen name="padding_extra_large">32dp</dimen>
+
+    <!-- Ukuran komponen -->
+    <dimen name="card_elevation">2dp</dimen>
+    <dimen name="progress_size">24dp</dimen>
+    <dimen name="progress_stroke">2dp</dimen>
+    <dimen name="ikon_besar">72dp</dimen>
+</resources>

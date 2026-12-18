@@ -1,3 +1,47 @@
 <resources>
     <string name="app_name">Klinik iOS</string>
+    <string name="tagline">Pengaduan kerusakan dan estimasi biaya servis iPhone dan iPad</string>
+
+    <!-- Judul halaman -->
+    <string name="judul_login">Masuk</string>
+    <string name="judul_registrasi">Registrasi</string>
+    <string name="judul_profil">Profil</string>
+
+    <!-- Login -->
+    <string name="deskripsi_login">Masuk dengan email dan kata sandi Anda</string>
+    <string name="email">Email</string>
+    <string name="kata_sandi">Kata Sandi</string>
+    <string name="btn_masuk">Masuk</string>
+    <string name="belum_punya_akun">Belum punya akun? Daftar</string>
+    <string name="login_gagal">Email atau kata sandi salah</string>
+
+    <!-- Registrasi -->
+    <string name="deskripsi_registrasi">Buat akun pelanggan untuk mengirim pengaduan kerusakan</string>
+    <string name="nama_lengkap">Nama Lengkap</string>
+    <string name="no_hp">Nomor HP</string>
+    <string name="konfirmasi_kata_sandi">Konfirmasi Kata Sandi</string>
+    <string name="btn_daftar">Daftar</string>
+    <string name="sudah_punya_akun">Sudah punya akun? Masuk</string>
+    <string name="registrasi_gagal">Registrasi gagal, periksa kembali data Anda</string>
+    <string name="registrasi_berhasil_judul">Registrasi Berhasil</string>
+    <string name="registrasi_berhasil_pesan">Akun berhasil dibuat. Silakan masuk dengan email dan kata sandi Anda.</string>
+
+    <!-- Pesan validasi registrasi -->
+    <string name="error_nama">Nama lengkap harus 3–100 karakter</string>
+    <string name="error_email">Format email tidak valid</string>
+    <string name="error_no_hp">Nomor HP harus diawali 08 dan terdiri dari 10–13 digit</string>
+    <string name="error_kata_sandi">Kata sandi minimal 8 karakter dan harus berisi huruf dan angka</string>
+    <string name="error_konfirmasi">Konfirmasi kata sandi tidak sama</string>
+
+    <!-- Profil -->
+    <string name="btn_keluar">Keluar</string>
+
+    <!-- Umum -->
+    <string name="kembali">Kembali</string>
+    <string name="ok">OK</string>
+    <string name="memuat">Memuat…</string>
+    <string name="coba_lagi">Coba Lagi</string>
+    <string name="gagal_memuat">Gagal memuat data</string>
+    <string name="server_tidak_terhubung">Tidak dapat terhubung ke server. Periksa koneksi internet Anda.</string>
+    <string name="terjadi_kesalahan">Terjadi kesalahan, silakan coba lagi</string>
 </resources>
