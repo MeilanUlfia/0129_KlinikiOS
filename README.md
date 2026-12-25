@@ -9,7 +9,7 @@
 | Platform | Android 7.0 (API 24) ke atas, Kotlin, Jetpack Compose |
 | Tema | UMKM |
 | Repo backend (API) | [0129_API_KlinikiOS](https://github.com/MeilanUlfia/0129_API_KlinikiOS) |
-| Status | Pengembangan (autentikasi) |
+| Status | Pengembangan (autentikasi selesai) |
 
 ---
 
@@ -59,16 +59,16 @@ Admin dapat mengubah biaya invoice dengan alasan, atau menghapus invoice sehingg
 
 | Ketentuan | Rencana | Status |
 |---|---|---|
-| Login, register, JWT, refresh token | Splash, Login, Registrasi, endpoint auth | Proses (backend dan lapisan data Android selesai) |
-| Otorisasi berbasis peran | Menu per peran, backend menolak akses tanpa hak | Proses (pengecekan peran di backend selesai) |
-| Navigasi multi-halaman | Navigation Compose | Belum |
-| State management MVVM | ViewModel + Repository | Proses (Repository dan ContainerApp selesai) |
+| Login, register, JWT, refresh token | Splash, Login, Registrasi, endpoint auth | Selesai (registrasi, login, login otomatis, refresh token, profil, dan keluar) |
+| Otorisasi berbasis peran | Menu per peran, backend menolak akses tanpa hak | Proses (pengecekan peran di backend selesai, peran tersimpan di aplikasi) |
+| Navigasi multi-halaman | Navigation Compose | Proses (Splash, Login, Registrasi, dan Profil) |
+| State management MVVM | ViewModel + Repository | Proses (ViewModel dan Repository autentikasi selesai) |
 | Minimal 4 entitas terhubung | 6 entitas (lihat bagian 8) | Proses (skema database selesai) |
 | Minimal 5 fitur CRUDS | Perangkat, Layanan, Sparepart, Pengaduan, Invoice | Belum |
-| REST API dan JSON | Retrofit + kotlinx.serialization | Proses (endpoint autentikasi selesai) |
+| REST API dan JSON | Retrofit + kotlinx.serialization | Proses (endpoint autentikasi terhubung ke aplikasi) |
 | Database | MySQL | Selesai |
 | File storage lokal | Invoice Tersimpan | Belum |
-| UI Jetpack Compose | Seluruh halaman | Belum |
+| UI Jetpack Compose | Seluruh halaman | Proses (halaman autentikasi selesai) |
 | SRS | Bab 1–6, Appendix A, dan diagram | Selesai |
 | README | Dokumen ini | Proses |
 
@@ -144,3 +144,12 @@ Berikut adalah linimasa pengembangan aplikasi mobile Klinik iOS berdasarkan riwa
 - **Backend REST API** ([0129_API_KlinikiOS](https://github.com/MeilanUlfia/0129_API_KlinikiOS)): Skema database MySQL, setup Express, dan endpoint autentikasi (registrasi, login, refresh token, logout, profil).
 - **Konfigurasi Backend** (`60020a4`): Alamat backend sebagai `BASE_URL` di `build.gradle.kts`.
 - **Lapisan Data Autentikasi** (`098b6e4`, `3de27b4`, `b35669a`, `8122b80`, `53816ca`): DataPengguna, ServiceApiAuth, SesiLogin dengan DataStore, RepositoryAuth, dan ContainerApp dengan pembaruan token otomatis.
+- **Resource dan Komponen Bersama** (`06e4e73`, `f24df65`, `4d91073`, `941f1c1`): String dan dimen halaman autentikasi, pembaca pesan error dari backend, destinasi halaman, KlinikTopAppBar, serta tampilan loading dan error.
+- **ViewModel Autentikasi** (`95e249b`, `fbc74f4`, `71f3d81`, `c1ba1d7`, `bc61d1f`): LoginViewModel, RegistrasiViewModel dengan validasi input (nama hanya huruf dan spasi, format email, nomor HP, kata sandi, konfirmasi), SplashViewModel, ProfilViewModel, dan PenyediaViewModel.
+- **Halaman Autentikasi** (`1486293`, `a7a161e`, `b163d22`, `39ecb6d`): Halaman Login, Registrasi, Splash, dan Profil.
+- **Validasi Backend** ([0129_API_KlinikiOS](https://github.com/MeilanUlfia/0129_API_KlinikiOS)): Aturan nama dan email registrasi disamakan dengan aplikasi.
+
+### 🗓️ Minggu 7 (21 – 27 Desember 2026)
+
+- **Navigasi Autentikasi** (`7a50aa9`): PetaNavigasi untuk Splash, Login, Registrasi, dan Profil, lalu dihubungkan ke MainActivity.
+- **Pengujian di Emulator**: Validasi registrasi, registrasi dan login, login otomatis lewat Splash, keluar, serta tampilan saat server tidak terhubung.
