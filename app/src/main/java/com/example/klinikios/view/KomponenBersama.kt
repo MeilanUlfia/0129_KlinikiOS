@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Warning
@@ -29,9 +30,11 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import com.example.klinikios.R
 import com.example.klinikios.viewmodel.StatusProses
+import com.example.klinikios.viewmodel.saringAngka
 import java.util.Locale
 
 // Tampilan saat data sedang dimuat
@@ -133,6 +136,36 @@ fun LabelKecil(teks: String, modifier: Modifier = Modifier) {
                 horizontal = dimensionResource(R.dimen.padding_small),
                 vertical = dimensionResource(R.dimen.padding_extra_small)
             )
+    )
+}
+
+// Kolom isian nominal rupiah, hanya menerima angka dan menampilkan format rupiah di bawahnya
+@Composable
+fun KolomNominal(
+    value: String,
+    onValueChange: (String) -> Unit,
+    @StringRes labelRes: Int,
+    @StringRes errorRes: Int?,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true
+) {
+    val nominal = value.toIntOrNull()
+    OutlinedTextField(
+        value = value,
+        onValueChange = { onValueChange(saringAngka(it)) },
+        label = { Text(stringResource(labelRes)) },
+        isError = errorRes != null,
+        supportingText = if (errorRes != null) {
+            { Text(stringResource(errorRes)) }
+        } else if (nominal != null) {
+            { Text(teksRupiah(nominal)) }
+        } else {
+            null
+        },
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+        enabled = enabled,
+        singleLine = true,
+        modifier = modifier.fillMaxWidth()
     )
 }
 
