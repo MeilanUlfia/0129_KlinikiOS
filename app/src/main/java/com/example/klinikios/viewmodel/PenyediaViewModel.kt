@@ -45,5 +45,30 @@ object PenyediaViewModel {
                 aplikasiKlinikiOS().container.repositoryLayanan
             )
         }
+
+        initializer {
+            SparepartViewModel(
+                aplikasiKlinikiOS().container.repositorySparepart,
+                aplikasiKlinikiOS().container.repositoryPerangkat,
+                aplikasiKlinikiOS().container.repositoryLayanan
+            )
+        }
+
+        initializer {
+            EntrySparepartViewModel(
+                aplikasiKlinikiOS().container.repositorySparepart,
+                aplikasiKlinikiOS().container.repositoryPerangkat,
+                aplikasiKlinikiOS().container.repositoryLayanan
+            )
+        }
+
+        initializer {
+            EditSparepartViewModel(
+                createSavedStateHandle(),
+                aplikasiKlinikiOS().container.repositorySparepart,
+                aplikasiKlinikiOS().container.repositoryPerangkat,
+                aplikasiKlinikiOS().container.repositoryLayanan
+            )
+        }
     }
 }
