@@ -98,6 +98,7 @@ fun errorNominal(nominal: String, batas: IntRange, @StringRes error: Int): Int? 
     return if (angka == null || angka !in batas) error else null
 }
 
-// Hanya menyisakan angka 0–9 dengan panjang maksimal tertentu
-fun saringAngka(teks: String, maksimal: Int = 8): String =
-    teks.filter { it in '0'..'9' }.take(maksimal)
+// Hanya menyisakan angka 0–9 tanpa nol di depan, maksimal 9 digit agar nilai di atas batas
+// tetap terbaca dan ditolak dengan pesan kesalahan, bukan terpotong diam-diam
+fun saringAngka(teks: String, maksimal: Int = 9): String =
+    teks.filter { it in '0'..'9' }.trimStart('0').take(maksimal)
