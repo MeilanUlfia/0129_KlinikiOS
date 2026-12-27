@@ -43,6 +43,7 @@ import kotlinx.coroutines.launch
 fun ProfilScreen(
     navigateToLogin: () -> Unit,
     modifier: Modifier = Modifier,
+    navigasiBawah: @Composable () -> Unit = {},
     viewModel: ProfilViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
     val coroutineScope = rememberCoroutineScope()
@@ -59,7 +60,8 @@ fun ProfilScreen(
                 title = stringResource(DestinasiProfil.titleRes),
                 canNavigateBack = false
             )
-        }
+        },
+        bottomBar = navigasiBawah
     ) { innerPadding ->
         when (statusUiProfil) {
             is StatusUiProfil.Loading, is StatusUiProfil.SesiBerakhir -> LoadingScreen(
