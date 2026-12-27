@@ -60,9 +60,11 @@ class EditLayananViewModel(
         }
     }
 
-    // Memperbarui isian, pesan kesalahan diperiksa ulang jika sebelumnya sudah tampil
+    // Memperbarui isian, pesan kesalahan diperiksa ulang jika sebelumnya sudah tampil,
+    // dan pesan dari server dihapus karena isiannya sudah berubah
     fun updateUiState(detailLayanan: DetailLayanan) {
         uiStateLayanan = uiStateLayanan.perbarui(detailLayanan)
+        if (statusSimpan is StatusProses.Error) statusSimpan = StatusProses.Idle
     }
 
     // Menyimpan perubahan jika isian valid, tombol yang ditekan dua kali tidak mengirim dua kali

@@ -21,9 +21,11 @@ class EntryLayananViewModel(private val repositoryLayanan: RepositoryLayanan) : 
     var statusSimpan: StatusProses by mutableStateOf(StatusProses.Idle)
         private set
 
-    // Memperbarui isian, pesan kesalahan diperiksa ulang jika sebelumnya sudah tampil
+    // Memperbarui isian, pesan kesalahan diperiksa ulang jika sebelumnya sudah tampil,
+    // dan pesan dari server dihapus karena isiannya sudah berubah
     fun updateUiState(detailLayanan: DetailLayanan) {
         uiStateLayanan = uiStateLayanan.perbarui(detailLayanan)
+        if (statusSimpan is StatusProses.Error) statusSimpan = StatusProses.Idle
     }
 
     // Menyimpan layanan baru jika isian valid, tombol yang ditekan dua kali tidak mengirim dua kali
