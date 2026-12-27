@@ -6,6 +6,7 @@ import com.example.klinikios.BuildConfig
 import com.example.klinikios.apiservice.ServiceApiAuth
 import com.example.klinikios.apiservice.ServiceApiLayanan
 import com.example.klinikios.apiservice.ServiceApiPerangkat
+import com.example.klinikios.apiservice.ServiceApiSparepart
 import com.example.klinikios.modeldata.RefreshRequest
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.coroutines.runBlocking
@@ -22,6 +23,7 @@ interface ContainerApp {
     val repositoryAuth: RepositoryAuth
     val repositoryPerangkat: RepositoryPerangkat
     val repositoryLayanan: RepositoryLayanan
+    val repositorySparepart: RepositorySparepart
 }
 
 class DefaultContainerApp(context: Context) : ContainerApp {
@@ -124,6 +126,14 @@ class DefaultContainerApp(context: Context) : ContainerApp {
 
     override val repositoryLayanan: RepositoryLayanan by lazy {
         JaringanRepositoryLayanan(serviceApiLayanan)
+    }
+
+    private val serviceApiSparepart: ServiceApiSparepart by lazy {
+        retrofit.create(ServiceApiSparepart::class.java)
+    }
+
+    override val repositorySparepart: RepositorySparepart by lazy {
+        JaringanRepositorySparepart(serviceApiSparepart)
     }
 }
 
