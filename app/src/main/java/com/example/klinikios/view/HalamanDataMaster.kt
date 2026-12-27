@@ -13,6 +13,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Phone
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -36,6 +37,7 @@ import com.example.klinikios.uicontroller.route.DestinasiDataMaster
 fun DataMasterScreen(
     navigateToPerangkat: () -> Unit,
     navigateToLayanan: () -> Unit,
+    navigateToSparepart: () -> Unit,
     modifier: Modifier = Modifier,
     navigasiBawah: @Composable () -> Unit = {}
 ) {
@@ -72,6 +74,12 @@ fun DataMasterScreen(
                 judulRes = R.string.judul_layanan,
                 deskripsiRes = R.string.deskripsi_layanan,
                 onClick = navigateToLayanan
+            )
+            MenuDataMaster(
+                ikon = Icons.Default.Settings,
+                judulRes = R.string.judul_sparepart,
+                deskripsiRes = R.string.deskripsi_sparepart,
+                onClick = navigateToSparepart
             )
         }
     }

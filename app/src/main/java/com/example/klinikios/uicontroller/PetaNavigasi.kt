@@ -21,19 +21,24 @@ import com.example.klinikios.modeldata.Peran
 import com.example.klinikios.uicontroller.route.DestinasiDataMaster
 import com.example.klinikios.uicontroller.route.DestinasiEditLayanan
 import com.example.klinikios.uicontroller.route.DestinasiEditPerangkat
+import com.example.klinikios.uicontroller.route.DestinasiEditSparepart
 import com.example.klinikios.uicontroller.route.DestinasiEntryLayanan
 import com.example.klinikios.uicontroller.route.DestinasiEntryPerangkat
+import com.example.klinikios.uicontroller.route.DestinasiEntrySparepart
 import com.example.klinikios.uicontroller.route.DestinasiLayanan
 import com.example.klinikios.uicontroller.route.DestinasiLogin
 import com.example.klinikios.uicontroller.route.DestinasiPerangkat
 import com.example.klinikios.uicontroller.route.DestinasiProfil
 import com.example.klinikios.uicontroller.route.DestinasiRegistrasi
+import com.example.klinikios.uicontroller.route.DestinasiSparepart
 import com.example.klinikios.uicontroller.route.DestinasiSplash
 import com.example.klinikios.view.DataMasterScreen
 import com.example.klinikios.view.EditLayananScreen
 import com.example.klinikios.view.EditPerangkatScreen
+import com.example.klinikios.view.EditSparepartScreen
 import com.example.klinikios.view.EntryLayananScreen
 import com.example.klinikios.view.EntryPerangkatScreen
+import com.example.klinikios.view.EntrySparepartScreen
 import com.example.klinikios.view.LayananScreen
 import com.example.klinikios.view.LoginScreen
 import com.example.klinikios.view.MenuNavigasi
@@ -41,6 +46,7 @@ import com.example.klinikios.view.NavigasiBawah
 import com.example.klinikios.view.PerangkatScreen
 import com.example.klinikios.view.ProfilScreen
 import com.example.klinikios.view.RegistrasiScreen
+import com.example.klinikios.view.SparepartScreen
 import com.example.klinikios.view.SplashScreen
 
 // Menu navigasi bawah Admin, menu Pengaduan dan Invoice ditambahkan bersama fiturnya
@@ -150,6 +156,9 @@ fun HostNavigasi(
                 navigateToLayanan = {
                     navController.navigate(DestinasiLayanan.route) { launchSingleTop = true }
                 },
+                navigateToSparepart = {
+                    navController.navigate(DestinasiSparepart.route) { launchSingleTop = true }
+                },
                 navigasiBawah = navigasiBawah
             )
         }
@@ -220,6 +229,41 @@ fun HostNavigasi(
         ) {
             EditLayananScreen(
                 navigateBack = { navController.popBackStack(DestinasiLayanan.route, inclusive = false) },
+                navigateToLogin = keLogin
+            )
+        }
+
+        // Daftar sparepart
+        composable(DestinasiSparepart.route) {
+            SparepartScreen(
+                navigateToEntry = {
+                    navController.navigate(DestinasiEntrySparepart.route) { launchSingleTop = true }
+                },
+                navigateToEdit = { id ->
+                    navController.navigate("${DestinasiEditSparepart.route}/$id") { launchSingleTop = true }
+                },
+                navigateBack = { navController.popBackStack(DestinasiDataMaster.route, inclusive = false) },
+                navigateToLogin = keLogin
+            )
+        }
+
+        // Tambah sparepart, kembali ke daftar setelah tersimpan
+        composable(DestinasiEntrySparepart.route) {
+            EntrySparepartScreen(
+                navigateBack = { navController.popBackStack(DestinasiSparepart.route, inclusive = false) },
+                navigateToLogin = keLogin
+            )
+        }
+
+        // Ubah sparepart berdasarkan id
+        composable(
+            route = DestinasiEditSparepart.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiEditSparepart.itemIdArg) {
+                type = NavType.IntType
+            })
+        ) {
+            EditSparepartScreen(
+                navigateBack = { navController.popBackStack(DestinasiSparepart.route, inclusive = false) },
                 navigateToLogin = keLogin
             )
         }
