@@ -9,7 +9,7 @@
 | Platform | Android 7.0 (API 24) ke atas, Kotlin, Jetpack Compose |
 | Tema | UMKM |
 | Repo backend (API) | [0129_API_KlinikiOS](https://github.com/MeilanUlfia/0129_API_KlinikiOS) |
-| Status | Pengembangan (autentikasi selesai) |
+| Status | Pengembangan (autentikasi dan data master selesai) |
 
 ---
 
@@ -60,15 +60,15 @@ Admin dapat mengubah biaya invoice dengan alasan, atau menghapus invoice sehingg
 | Ketentuan | Rencana | Status |
 |---|---|---|
 | Login, register, JWT, refresh token | Splash, Login, Registrasi, endpoint auth | Selesai (registrasi, login, login otomatis, refresh token, profil, dan keluar) |
-| Otorisasi berbasis peran | Menu per peran, backend menolak akses tanpa hak | Proses (pengecekan peran di backend selesai, peran tersimpan di aplikasi) |
-| Navigasi multi-halaman | Navigation Compose | Proses (Splash, Login, Registrasi, dan Profil) |
-| State management MVVM | ViewModel + Repository | Proses (ViewModel dan Repository autentikasi selesai) |
-| Minimal 4 entitas terhubung | 6 entitas (lihat bagian 8) | Proses (skema database selesai) |
-| Minimal 5 fitur CRUDS | Perangkat, Layanan, Sparepart, Pengaduan, Invoice | Belum |
-| REST API dan JSON | Retrofit + kotlinx.serialization | Proses (endpoint autentikasi terhubung ke aplikasi) |
+| Otorisasi berbasis peran | Menu per peran, backend menolak akses tanpa hak | Proses (pengecekan peran di backend selesai, navigasi bawah Admin berisi Data Master dan Profil) |
+| Navigasi multi-halaman | Navigation Compose | Proses (autentikasi, Data Master, serta daftar dan form Perangkat, Layanan, Sparepart) |
+| State management MVVM | ViewModel + Repository | Proses (ViewModel dan Repository autentikasi, Perangkat, Layanan, dan Sparepart selesai) |
+| Minimal 4 entitas terhubung | 6 entitas (lihat bagian 8) | Proses (skema database selesai, pengguna, perangkat, layanan, dan sparepart terhubung ke aplikasi) |
+| Minimal 5 fitur CRUDS | Perangkat, Layanan, Sparepart, Pengaduan, Invoice | Proses (Perangkat, Layanan, dan Sparepart selesai) |
+| REST API dan JSON | Retrofit + kotlinx.serialization | Proses (endpoint autentikasi dan data master terhubung ke aplikasi) |
 | Database | MySQL | Selesai |
 | File storage lokal | Invoice Tersimpan | Belum |
-| UI Jetpack Compose | Seluruh halaman | Proses (halaman autentikasi selesai) |
+| UI Jetpack Compose | Seluruh halaman | Proses (halaman autentikasi dan Data Master selesai) |
 | SRS | Bab 1–6, Appendix A, dan diagram | Selesai |
 | README | Dokumen ini | Proses |
 
@@ -153,3 +153,14 @@ Berikut adalah linimasa pengembangan aplikasi mobile Klinik iOS berdasarkan riwa
 
 - **Navigasi Autentikasi** (`7a50aa9`): PetaNavigasi untuk Splash, Login, Registrasi, dan Profil, lalu dihubungkan ke MainActivity.
 - **Pengujian di Emulator**: Validasi registrasi, registrasi dan login, login otomatis lewat Splash, keluar, serta tampilan saat server tidak terhubung.
+
+### 🗓️ Minggu 8 (28 Desember 2026 – 3 Januari 2027)
+
+- **Backend Data Master** ([0129_API_KlinikiOS](https://github.com/MeilanUlfia/0129_API_KlinikiOS)): Endpoint kelola dan cari perangkat, layanan, dan sparepart.
+- **Tema Aplikasi** (`461e845`): Warna tema biru dengan header putih.
+- **Komponen Bersama** (`6784717`, `cae3639`, `b43a70a`, `f66fdba`, `7486bd6`): Status dan fungsi bantu ViewModel, komponen daftar, form, dialog, navigasi bawah, kolom nominal rupiah, dan kolom pilihan dropdown.
+- **Kelola Perangkat** (`584deca`, `855c50d`, `0d61472`, `08a404f`, `2ea26da`, `d16e685`, `2ba914e`, `3b782b9`, `dbbe682`, `b39f93f`, `386f6ec`, `51f18b0`, `77b3859`, `46cce0d`): Tambah, lihat, ubah, dan hapus perangkat, pencarian nama model, filter kategori iPhone dan iPad, halaman Data Master, serta navigasi bawah Admin.
+- **Kelola Layanan** (`9b0ea22`, `6148053`, `4858d6a`, `cb89e55`, `2696b9c`, `2bef7c9`, `3a30677`, `70cc14b`, `a3ee834`, `3fba7d0`, `2e38476`, `0f76fb1`, `52f6503`): Tambah, lihat, ubah, hapus, dan cari layanan dengan biaya jasa dalam format rupiah.
+- **Kelola Sparepart** (`5844491`, `1c20883`, `9e59af8`, `eac71f1`, `9793634`, `d5b3e64`, `f07d462`, `20be626`, `fdc5b85`, `abbe410`, `e199027`, `076cce6`, `c26ab57`): Tambah, lihat, ubah, hapus, dan cari sparepart dengan pilihan perangkat dan layanan, serta filter perangkat dan layanan.
+- **Perbaikan Pesan Kesalahan** (`44c60c3`, `6f94888`, `a83e349`): Pesan kesalahan dari server pada form hilang setelah isian diubah.
+- **Pengujian di Emulator**: Validasi karakter, panjang, dan nominal, penolakan data duplikat, penolakan hapus data yang masih dipakai, pencarian, dan filter.
