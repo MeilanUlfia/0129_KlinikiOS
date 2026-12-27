@@ -72,6 +72,26 @@
     <string name="error_nama_layanan_karakter">Nama layanan harus memuat huruf dan hanya boleh berisi huruf, angka, spasi, titik, tanda hubung, atau tanda kurung</string>
     <string name="error_biaya_jasa">Biaya jasa harus Rp1.000–Rp10.000.000</string>
 
+    <!-- Sparepart -->
+    <string name="judul_sparepart">Sparepart</string>
+    <string name="judul_tambah_sparepart">Tambah Sparepart</string>
+    <string name="judul_ubah_sparepart">Ubah Sparepart</string>
+    <string name="deskripsi_sparepart">Sparepart dan harganya untuk setiap perangkat dan layanan</string>
+    <string name="cari_nama_sparepart">Cari nama sparepart</string>
+    <string name="perangkat">Perangkat</string>
+    <string name="layanan">Layanan</string>
+    <string name="nama_sparepart">Nama Sparepart</string>
+    <string name="contoh_nama_sparepart">Contoh: LCD iPhone 13 Pro</string>
+    <string name="harga_sparepart">Harga Sparepart</string>
+    <string name="format_perangkat">%1$s (%2$s)</string>
+    <string name="format_perangkat_layanan">%1$s • %2$s</string>
+    <string name="konfirmasi_hapus_sparepart">Hapus sparepart %1$s? Data yang dihapus tidak dapat dikembalikan.</string>
+    <string name="error_pilih_perangkat">Perangkat wajib dipilih</string>
+    <string name="error_pilih_layanan">Layanan wajib dipilih</string>
+    <string name="error_nama_sparepart">Nama sparepart harus 3–150 karakter</string>
+    <string name="error_nama_sparepart_karakter">Nama sparepart harus memuat huruf dan hanya boleh berisi huruf, angka, spasi, titik, tanda hubung, atau tanda kurung</string>
+    <string name="error_harga_sparepart">Harga sparepart harus Rp1–Rp50.000.000</string>
+
     <!-- Umum -->
     <string name="kembali">Kembali</string>
     <string name="ok">OK</string>
