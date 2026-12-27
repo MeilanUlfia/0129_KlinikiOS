@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Context
 import com.example.klinikios.BuildConfig
 import com.example.klinikios.apiservice.ServiceApiAuth
+import com.example.klinikios.apiservice.ServiceApiPerangkat
 import com.example.klinikios.modeldata.RefreshRequest
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.coroutines.runBlocking
@@ -18,6 +19,7 @@ import java.io.IOException
 
 interface ContainerApp {
     val repositoryAuth: RepositoryAuth
+    val repositoryPerangkat: RepositoryPerangkat
 }
 
 class DefaultContainerApp(context: Context) : ContainerApp {
@@ -104,6 +106,14 @@ class DefaultContainerApp(context: Context) : ContainerApp {
 
     override val repositoryAuth: RepositoryAuth by lazy {
         JaringanRepositoryAuth(serviceApiAuth, sesiLogin)
+    }
+
+    private val serviceApiPerangkat: ServiceApiPerangkat by lazy {
+        retrofit.create(ServiceApiPerangkat::class.java)
+    }
+
+    override val repositoryPerangkat: RepositoryPerangkat by lazy {
+        JaringanRepositoryPerangkat(serviceApiPerangkat)
     }
 }
 
