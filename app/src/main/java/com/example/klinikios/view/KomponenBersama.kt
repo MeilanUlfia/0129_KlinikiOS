@@ -2,6 +2,7 @@ package com.example.klinikios.view
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,13 +10,17 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -24,14 +29,21 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import com.example.klinikios.R
 import com.example.klinikios.viewmodel.StatusProses
 import com.example.klinikios.viewmodel.saringAngka
@@ -167,6 +179,85 @@ fun KolomNominal(
         singleLine = true,
         modifier = modifier.fillMaxWidth()
     )
+}
+
+// Satu pilihan pada dropdown
+data class OpsiPilihan(val id: Int, val label: String)
+
+// Kolom pilihan berbentuk dropdown. Id 0 berarti belum dipilih, atau Semua jika opsiSemuaRes diisi
+@Composable
+fun PilihanDropdown(
+    @StringRes labelRes: Int,
+    opsi: List<OpsiPilihan>,
+    idTerpilih: Int,
+    onPilih: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+    @StringRes opsiSemuaRes: Int? = null,
+    @StringRes errorRes: Int? = null,
+    enabled: Boolean = true
+) {
+    var terbuka by remember { mutableStateOf(false) }
+    var lebarKolom by remember { mutableStateOf(0.dp) }
+    val density = LocalDensity.current
+    val teksSemua = opsiSemuaRes?.let { stringResource(it) }
+    val teksTerpilih = opsi.find { it.id == idTerpilih }?.label ?: teksSemua.orEmpty()
+
+    Box(modifier = modifier) {
+        OutlinedTextField(
+            value = teksTerpilih,
+            onValueChange = {},
+            readOnly = true,
+            label = { Text(stringResource(labelRes)) },
+            trailingIcon = { Icon(imageVector = Icons.Default.ArrowDropDown, contentDescription = null) },
+            isError = errorRes != null,
+            supportingText = if (errorRes != null) {
+                { Text(stringResource(errorRes)) }
+            } else {
+                null
+            },
+            enabled = enabled,
+            singleLine = true,
+            modifier = Modifier
+                .fillMaxWidth()
+                .onGloballyPositioned { lebarKolom = with(density) { it.size.width.toDp() } }
+        )
+        // Lapisan di atas kolom agar seluruh kolom dapat ditekan untuk membuka pilihan
+        Box(
+            modifier = Modifier
+                .matchParentSize()
+                .clickable(enabled = enabled) { terbuka = true }
+        )
+        DropdownMenu(
+            expanded = terbuka,
+            onDismissRequest = { terbuka = false },
+            modifier = Modifier.width(lebarKolom)
+        ) {
+            if (teksSemua != null) {
+                DropdownMenuItem(
+                    text = { Text(teksSemua) },
+                    onClick = {
+                        terbuka = false
+                        onPilih(0)
+                    }
+                )
+            } else if (opsi.isEmpty()) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.data_tidak_ditemukan)) },
+                    onClick = { terbuka = false },
+                    enabled = false
+                )
+            }
+            opsi.forEach { item ->
+                DropdownMenuItem(
+                    text = { Text(item.label) },
+                    onClick = {
+                        terbuka = false
+                        onPilih(item.id)
+                    }
+                )
+            }
+        }
+    }
 }
 
 // Tombol simpan yang menampilkan loading saat proses berjalan
