@@ -34,5 +34,16 @@ object PenyediaViewModel {
                 aplikasiKlinikiOS().container.repositoryPerangkat
             )
         }
+
+        initializer { LayananViewModel(aplikasiKlinikiOS().container.repositoryLayanan) }
+
+        initializer { EntryLayananViewModel(aplikasiKlinikiOS().container.repositoryLayanan) }
+
+        initializer {
+            EditLayananViewModel(
+                createSavedStateHandle(),
+                aplikasiKlinikiOS().container.repositoryLayanan
+            )
+        }
     }
 }
