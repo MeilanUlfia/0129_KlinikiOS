@@ -37,6 +37,27 @@
     <!-- Profil -->
     <string name="btn_keluar">Keluar</string>
 
+    <!-- Navigasi bawah -->
+    <string name="menu_data_master">Data Master</string>
+    <string name="menu_profil">Profil</string>
+
+    <!-- Data Master -->
+    <string name="judul_data_master">Data Master</string>
+    <string name="deskripsi_data_master">Kelola data acuan yang dipakai saat menganalisis pengaduan</string>
+
+    <!-- Perangkat -->
+    <string name="judul_perangkat">Perangkat</string>
+    <string name="judul_tambah_perangkat">Tambah Perangkat</string>
+    <string name="judul_ubah_perangkat">Ubah Perangkat</string>
+    <string name="deskripsi_perangkat">Model iPhone dan iPad yang dilayani konter</string>
+    <string name="cari_nama_model">Cari nama model</string>
+    <string name="kategori">Kategori</string>
+    <string name="nama_model">Nama Model</string>
+    <string name="contoh_nama_model">Contoh: iPhone 13 Pro</string>
+    <string name="konfirmasi_hapus_perangkat">Hapus perangkat %1$s? Data yang dihapus tidak dapat dikembalikan.</string>
+    <string name="error_nama_model">Nama model harus 2–100 karakter</string>
+    <string name="error_nama_model_karakter">Nama model harus memuat huruf dan hanya boleh berisi huruf, angka, spasi, titik, tanda hubung, atau tanda kurung</string>
+
     <!-- Umum -->
     <string name="kembali">Kembali</string>
     <string name="ok">OK</string>
@@ -45,4 +66,14 @@
     <string name="gagal_memuat">Gagal memuat data</string>
     <string name="server_tidak_terhubung">Tidak dapat terhubung ke server. Periksa koneksi internet Anda.</string>
     <string name="terjadi_kesalahan">Terjadi kesalahan, silakan coba lagi</string>
+    <string name="data_tidak_ditemukan">Data tidak ditemukan</string>
+    <string name="semua">Semua</string>
+    <string name="format_rupiah">Rp%1$s</string>
+    <string name="btn_tambah">Tambah</string>
+    <string name="btn_simpan">Simpan</string>
+    <string name="btn_ubah">Ubah</string>
+    <string name="btn_hapus">Hapus</string>
+    <string name="btn_batal">Batal</string>
+    <string name="judul_hapus">Hapus Data</string>
+    <string name="gagal_hapus">Gagal Menghapus</string>
 </resources>

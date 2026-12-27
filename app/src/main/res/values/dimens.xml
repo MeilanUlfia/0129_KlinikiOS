@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Jarak -->
+    <dimen name="padding_extra_small">4dp</dimen>
     <dimen name="padding_small">8dp</dimen>
     <dimen name="padding_medium">16dp</dimen>
     <dimen name="padding_extra_large">32dp</dimen>
@@ -10,4 +11,6 @@
     <dimen name="progress_size">24dp</dimen>
     <dimen name="progress_stroke">2dp</dimen>
     <dimen name="ikon_besar">72dp</dimen>
+    <dimen name="ikon_menu">40dp</dimen>
+    <dimen name="ruang_fab">88dp</dimen>
 </resources>
