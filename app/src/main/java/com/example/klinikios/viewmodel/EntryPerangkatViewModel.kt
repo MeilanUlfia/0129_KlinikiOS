@@ -21,9 +21,11 @@ class EntryPerangkatViewModel(private val repositoryPerangkat: RepositoryPerangk
     var statusSimpan: StatusProses by mutableStateOf(StatusProses.Idle)
         private set
 
-    // Memperbarui isian, pesan kesalahan diperiksa ulang jika sebelumnya sudah tampil
+    // Memperbarui isian, pesan kesalahan diperiksa ulang jika sebelumnya sudah tampil,
+    // dan pesan dari server dihapus karena isiannya sudah berubah
     fun updateUiState(detailPerangkat: DetailPerangkat) {
         uiStatePerangkat = uiStatePerangkat.perbarui(detailPerangkat)
+        if (statusSimpan is StatusProses.Error) statusSimpan = StatusProses.Idle
     }
 
     // Menyimpan perangkat baru jika isian valid, tombol yang ditekan dua kali tidak mengirim dua kali
