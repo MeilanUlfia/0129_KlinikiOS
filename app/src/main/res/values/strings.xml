@@ -58,6 +58,20 @@
     <string name="error_nama_model">Nama model harus 2–100 karakter</string>
     <string name="error_nama_model_karakter">Nama model harus memuat huruf dan hanya boleh berisi huruf, angka, spasi, titik, tanda hubung, atau tanda kurung</string>
 
+    <!-- Layanan -->
+    <string name="judul_layanan">Layanan</string>
+    <string name="judul_tambah_layanan">Tambah Layanan</string>
+    <string name="judul_ubah_layanan">Ubah Layanan</string>
+    <string name="deskripsi_layanan">Jenis perbaikan beserta biaya jasanya</string>
+    <string name="cari_nama_layanan">Cari nama layanan</string>
+    <string name="nama_layanan">Nama Layanan</string>
+    <string name="contoh_nama_layanan">Contoh: Ganti LCD</string>
+    <string name="biaya_jasa">Biaya Jasa</string>
+    <string name="konfirmasi_hapus_layanan">Hapus layanan %1$s? Data yang dihapus tidak dapat dikembalikan.</string>
+    <string name="error_nama_layanan">Nama layanan harus 3–100 karakter</string>
+    <string name="error_nama_layanan_karakter">Nama layanan harus memuat huruf dan hanya boleh berisi huruf, angka, spasi, titik, tanda hubung, atau tanda kurung</string>
+    <string name="error_biaya_jasa">Biaya jasa harus Rp1.000–Rp10.000.000</string>
+
     <!-- Umum -->
     <string name="kembali">Kembali</string>
     <string name="ok">OK</string>
