@@ -19,16 +19,22 @@ import androidx.navigation.navArgument
 import com.example.klinikios.R
 import com.example.klinikios.modeldata.Peran
 import com.example.klinikios.uicontroller.route.DestinasiDataMaster
+import com.example.klinikios.uicontroller.route.DestinasiEditLayanan
 import com.example.klinikios.uicontroller.route.DestinasiEditPerangkat
+import com.example.klinikios.uicontroller.route.DestinasiEntryLayanan
 import com.example.klinikios.uicontroller.route.DestinasiEntryPerangkat
+import com.example.klinikios.uicontroller.route.DestinasiLayanan
 import com.example.klinikios.uicontroller.route.DestinasiLogin
 import com.example.klinikios.uicontroller.route.DestinasiPerangkat
 import com.example.klinikios.uicontroller.route.DestinasiProfil
 import com.example.klinikios.uicontroller.route.DestinasiRegistrasi
 import com.example.klinikios.uicontroller.route.DestinasiSplash
 import com.example.klinikios.view.DataMasterScreen
+import com.example.klinikios.view.EditLayananScreen
 import com.example.klinikios.view.EditPerangkatScreen
+import com.example.klinikios.view.EntryLayananScreen
 import com.example.klinikios.view.EntryPerangkatScreen
+import com.example.klinikios.view.LayananScreen
 import com.example.klinikios.view.LoginScreen
 import com.example.klinikios.view.MenuNavigasi
 import com.example.klinikios.view.NavigasiBawah
@@ -141,6 +147,9 @@ fun HostNavigasi(
                 navigateToPerangkat = {
                     navController.navigate(DestinasiPerangkat.route) { launchSingleTop = true }
                 },
+                navigateToLayanan = {
+                    navController.navigate(DestinasiLayanan.route) { launchSingleTop = true }
+                },
                 navigasiBawah = navigasiBawah
             )
         }
@@ -176,6 +185,41 @@ fun HostNavigasi(
         ) {
             EditPerangkatScreen(
                 navigateBack = { navController.popBackStack(DestinasiPerangkat.route, inclusive = false) },
+                navigateToLogin = keLogin
+            )
+        }
+
+        // Daftar layanan
+        composable(DestinasiLayanan.route) {
+            LayananScreen(
+                navigateToEntry = {
+                    navController.navigate(DestinasiEntryLayanan.route) { launchSingleTop = true }
+                },
+                navigateToEdit = { id ->
+                    navController.navigate("${DestinasiEditLayanan.route}/$id") { launchSingleTop = true }
+                },
+                navigateBack = { navController.popBackStack(DestinasiDataMaster.route, inclusive = false) },
+                navigateToLogin = keLogin
+            )
+        }
+
+        // Tambah layanan, kembali ke daftar setelah tersimpan
+        composable(DestinasiEntryLayanan.route) {
+            EntryLayananScreen(
+                navigateBack = { navController.popBackStack(DestinasiLayanan.route, inclusive = false) },
+                navigateToLogin = keLogin
+            )
+        }
+
+        // Ubah layanan berdasarkan id
+        composable(
+            route = DestinasiEditLayanan.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiEditLayanan.itemIdArg) {
+                type = NavType.IntType
+            })
+        ) {
+            EditLayananScreen(
+                navigateBack = { navController.popBackStack(DestinasiLayanan.route, inclusive = false) },
                 navigateToLogin = keLogin
             )
         }
