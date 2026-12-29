@@ -133,5 +133,22 @@ object PenyediaViewModel {
                 aplikasiKlinikiOS().container.repositoryInvoice
             )
         }
+
+        initializer {
+            InvoicePelangganViewModel(
+                createSavedStateHandle(),
+                aplikasiKlinikiOS().container.repositoryInvoice,
+                aplikasiKlinikiOS().container.repositoryInvoiceTersimpan
+            )
+        }
+
+        initializer { InvoiceTersimpanViewModel(aplikasiKlinikiOS().container.repositoryInvoiceTersimpan) }
+
+        initializer {
+            DetailInvoiceTersimpanViewModel(
+                createSavedStateHandle(),
+                aplikasiKlinikiOS().container.repositoryInvoiceTersimpan
+            )
+        }
     }
 }
