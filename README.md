@@ -9,7 +9,7 @@
 | Platform | Android 7.0 (API 24) ke atas, Kotlin, Jetpack Compose |
 | Tema | UMKM |
 | Repo backend (API) | [0129_API_KlinikiOS](https://github.com/MeilanUlfia/0129_API_KlinikiOS) |
-| Status | Pengembangan (autentikasi dan data master selesai) |
+| Status | Seluruh fitur aplikasi selesai dan diuji di emulator |
 
 ---
 
@@ -60,17 +60,17 @@ Admin dapat mengubah biaya invoice dengan alasan, atau menghapus invoice sehingg
 | Ketentuan | Rencana | Status |
 |---|---|---|
 | Login, register, JWT, refresh token | Splash, Login, Registrasi, endpoint auth | Selesai (registrasi, login, login otomatis, refresh token, profil, dan keluar) |
-| Otorisasi berbasis peran | Menu per peran, backend menolak akses tanpa hak | Proses (pengecekan peran di backend selesai, navigasi bawah Admin berisi Data Master dan Profil) |
-| Navigasi multi-halaman | Navigation Compose | Proses (autentikasi, Data Master, serta daftar dan form Perangkat, Layanan, Sparepart) |
-| State management MVVM | ViewModel + Repository | Proses (ViewModel dan Repository autentikasi, Perangkat, Layanan, dan Sparepart selesai) |
-| Minimal 4 entitas terhubung | 6 entitas (lihat bagian 8) | Proses (skema database selesai, pengguna, perangkat, layanan, dan sparepart terhubung ke aplikasi) |
-| Minimal 5 fitur CRUDS | Perangkat, Layanan, Sparepart, Pengaduan, Invoice | Proses (Perangkat, Layanan, dan Sparepart selesai) |
-| REST API dan JSON | Retrofit + kotlinx.serialization | Proses (endpoint autentikasi dan data master terhubung ke aplikasi) |
+| Otorisasi berbasis peran | Menu per peran, backend menolak akses tanpa hak | Selesai (navigasi bawah Admin: Pengaduan, Data Master, Invoice, Profil; Pelanggan: Pengaduan Saya, Invoice Tersimpan, Profil; backend menolak akses tanpa hak dengan kode 403) |
+| Navigasi multi-halaman | Navigation Compose | Selesai (autentikasi, Data Master, pengaduan, analisis, invoice, dan Invoice Tersimpan) |
+| State management MVVM | ViewModel + Repository | Selesai (ViewModel dan Repository untuk seluruh fitur) |
+| Minimal 4 entitas terhubung | 6 entitas (lihat bagian 8) | Selesai (pengguna, perangkat, layanan, sparepart, pengaduan, dan invoice terhubung ke aplikasi) |
+| Minimal 5 fitur CRUDS | Perangkat, Layanan, Sparepart, Pengaduan, Invoice | Selesai (kelima fitur sesuai matriks pada bagian 7) |
+| REST API dan JSON | Retrofit + kotlinx.serialization | Selesai (seluruh endpoint terhubung, termasuk unggah foto multipart) |
 | Database | MySQL | Selesai |
-| File storage lokal | Invoice Tersimpan | Belum |
-| UI Jetpack Compose | Seluruh halaman | Proses (halaman autentikasi dan Data Master selesai) |
+| File storage lokal | Invoice Tersimpan | Selesai (invoice disimpan sebagai file JSON di penyimpanan internal aplikasi dan dapat dibuka tanpa internet) |
+| UI Jetpack Compose | Seluruh halaman | Selesai |
 | SRS | Bab 1–6, Appendix A, dan diagram | Selesai |
-| README | Dokumen ini | Proses |
+| README | Dokumen ini | Selesai |
 
 ## 7. Matriks CRUDS
 
@@ -163,4 +163,8 @@ Berikut adalah linimasa pengembangan aplikasi mobile Klinik iOS berdasarkan riwa
 - **Kelola Layanan** (`9b0ea22`, `6148053`, `4858d6a`, `cb89e55`, `2696b9c`, `2bef7c9`, `3a30677`, `70cc14b`, `a3ee834`, `3fba7d0`, `2e38476`, `0f76fb1`, `52f6503`): Tambah, lihat, ubah, hapus, dan cari layanan dengan biaya jasa dalam format rupiah.
 - **Kelola Sparepart** (`5844491`, `1c20883`, `9e59af8`, `eac71f1`, `9793634`, `d5b3e64`, `f07d462`, `20be626`, `fdc5b85`, `abbe410`, `e199027`, `076cce6`, `c26ab57`): Tambah, lihat, ubah, hapus, dan cari sparepart dengan pilihan perangkat dan layanan, serta filter perangkat dan layanan.
 - **Perbaikan Pesan Kesalahan** (`44c60c3`, `6f94888`, `a83e349`): Pesan kesalahan dari server pada form hilang setelah isian diubah.
-- **Pengujian di Emulator**: Validasi karakter, panjang, dan nominal, penolakan data duplikat, penolakan hapus data yang masih dipakai, pencarian, dan filter.
+- **Pengaduan Pelanggan** (`85d2519`, `7d3d52d`, `5d061f3`, `f6653b3`, `242ae95`, `83ac851`, `a59a988`, `30c9e90`, `cbcb887`, `d68e90e`, `b068b72`, `7871750`, `f91de83`, `1bad927`, `6e004ec`, `3a4b6f0`, `ae533d2`): Halaman Pengaduan Saya sebagai beranda Pelanggan, buat, lihat, ubah, dan hapus pengaduan saat berstatus Diadukan, pilihan model dengan pencarian, keluhan 10–1000 karakter yang wajib memuat huruf, foto JPG/PNG maksimal 4 MB dari galeri yang dapat diperbesar, label warna per status, tanggal dalam WIB, serta navigasi bawah Pelanggan.
+- **Backend Pengaduan dan Invoice** ([0129_API_KlinikiOS](https://github.com/MeilanUlfia/0129_API_KlinikiOS)): Endpoint pengaduan dengan unggah foto, analisis, cek sparepart, serta terbitkan, ubah, hapus, dan cari invoice.
+- **Analisis dan Invoice Admin** (`055ef60`, `89868c1`, `cfc41d3`, `364e777`, `0393a27`, `6ec4c46`, `a0b1c0d`, `5465dcd`, `d3b62e2`, `82c5a91`, `d61f019`, `d16470a`, `988883d`, `0141cfd`, `1a0b042`, `f4583db`, `9eec11a`, `93b0063`, `deaa9d6`, `8b056d5`, `3a8aa47`, `e3b47d1`, `1c0afe4`): Dashboard Pengaduan dengan pencarian dan filter status beserta jumlahnya, analisis pengaduan dengan Cek Sparepart, penetapan status Tidak Bisa Ditangani dan Perlu Cek Langsung, terbitkan invoice dengan biaya yang dapat disesuaikan, ubah invoice dengan alasan perubahan, hapus invoice yang mengembalikan status ke Diadukan, kelola dan cari invoice, serta navigasi bawah Admin lengkap.
+- **Invoice Pelanggan dan Invoice Tersimpan** (`f0b7433`, `c546b40`, `2709434`, `6b2d1f7`, `8883429`, `10b5b87`, `b59f463`, `d7ec76d`, `2addeae`, `59144c2`, `009c641`, `8e358ec`): Tombol Lihat Invoice pada pengaduan Bisa Ditangani, simpan invoice ke penyimpanan internal sebagai file JSON, serta daftar dan detail Invoice Tersimpan yang dapat dibuka tanpa internet.
+- **Pengujian di Emulator**: Validasi karakter, panjang, dan nominal pada data master, pengaduan, analisis, dan invoice, penolakan data duplikat dan hapus data yang masih dipakai, pencarian dan filter, alur pengaduan sampai invoice untuk keempat status, hak akses per peran, serta membuka Invoice Tersimpan saat server mati.
