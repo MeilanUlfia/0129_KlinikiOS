@@ -45,9 +45,22 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.klinikios.R
+import com.example.klinikios.modeldata.StatusPengaduan
+import com.example.klinikios.ui.theme.StatusBisaDitangani
+import com.example.klinikios.ui.theme.StatusBisaDitanganiLatar
+import com.example.klinikios.ui.theme.StatusDiadukan
+import com.example.klinikios.ui.theme.StatusDiadukanLatar
+import com.example.klinikios.ui.theme.StatusPerluCek
+import com.example.klinikios.ui.theme.StatusPerluCekLatar
+import com.example.klinikios.ui.theme.StatusTidakBisa
+import com.example.klinikios.ui.theme.StatusTidakBisaLatar
 import com.example.klinikios.viewmodel.StatusProses
 import com.example.klinikios.viewmodel.saringAngka
+import java.text.ParseException
+import java.text.SimpleDateFormat
+import java.util.Date
 import java.util.Locale
+import java.util.TimeZone
 
 // Tampilan saat data sedang dimuat
 @Composable
@@ -144,6 +157,29 @@ fun LabelKecil(teks: String, modifier: Modifier = Modifier) {
         color = MaterialTheme.colorScheme.onPrimaryContainer,
         modifier = modifier
             .background(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.shapes.small)
+            .padding(
+                horizontal = dimensionResource(R.dimen.padding_small),
+                vertical = dimensionResource(R.dimen.padding_extra_small)
+            )
+    )
+}
+
+// Label status pengaduan dengan warna yang sama di semua halaman
+@Composable
+fun LabelStatus(status: String, modifier: Modifier = Modifier) {
+    val (warnaTeks, warnaLatar) = when (status) {
+        StatusPengaduan.BISA_DITANGANI -> StatusBisaDitangani to StatusBisaDitanganiLatar
+        StatusPengaduan.PERLU_CEK_LANGSUNG -> StatusPerluCek to StatusPerluCekLatar
+        StatusPengaduan.TIDAK_BISA_DITANGANI -> StatusTidakBisa to StatusTidakBisaLatar
+        else -> StatusDiadukan to StatusDiadukanLatar
+    }
+    Text(
+        text = status,
+        style = MaterialTheme.typography.labelMedium,
+        fontWeight = FontWeight.SemiBold,
+        color = warnaTeks,
+        modifier = modifier
+            .background(warnaLatar, MaterialTheme.shapes.small)
             .padding(
                 horizontal = dimensionResource(R.dimen.padding_small),
                 vertical = dimensionResource(R.dimen.padding_extra_small)
@@ -376,3 +412,33 @@ fun NavigasiBawah(
 @Composable
 fun teksRupiah(nominal: Int): String =
     stringResource(R.string.format_rupiah, String.format(Locale.forLanguageTag("id-ID"), "%,d", nominal))
+
+// Mengubah tanggal ISO dari backend menjadi teks tanggal WIB, misalnya 29 Des 2026, 20.15 WIB
+@Composable
+fun teksTanggal(iso: String): String {
+    val tanggal = remember(iso) { bacaTanggalIso(iso) }
+    return if (tanggal == null) iso else teksTanggal(tanggal)
+}
+
+// Mengubah tanggal menjadi teks tanggal WIB
+@Composable
+fun teksTanggal(tanggal: Date): String {
+    val teks = remember(tanggal) {
+        SimpleDateFormat(POLA_TANGGAL, Locale.forLanguageTag(BAHASA_INDONESIA)).apply {
+            timeZone = TimeZone.getTimeZone(ZONA_WIB)
+        }.format(tanggal)
+    }
+    return stringResource(R.string.format_tanggal_wib, teks)
+}
+
+// Membaca tanggal ISO dari backend, null jika formatnya tidak dikenali
+fun bacaTanggalIso(iso: String): Date? = try {
+    SimpleDateFormat(POLA_ISO, Locale.US).parse(iso)
+} catch (e: ParseException) {
+    null
+}
+
+private const val POLA_ISO = "yyyy-MM-dd'T'HH:mm:ss.SSSX"
+private const val POLA_TANGGAL = "d MMM yyyy, HH.mm"
+private const val BAHASA_INDONESIA = "id-ID"
+private const val ZONA_WIB = "Asia/Jakarta"
