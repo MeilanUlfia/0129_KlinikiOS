@@ -143,6 +143,7 @@
     <string name="btn_cek_sparepart">Cek Sparepart</string>
     <string name="sparepart_tersedia">Sparepart tersedia</string>
     <string name="sparepart_tidak_tersedia">Sparepart tidak tersedia</string>
+    <string name="invoice_hanya_diadukan">Invoice hanya dapat diterbitkan dari pengaduan berstatus Diadukan.</string>
     <string name="total">Total</string>
     <string name="btn_terbitkan_invoice">Terbitkan Invoice</string>
     <string name="btn_tidak_bisa_ditangani">Tetapkan Tidak Bisa Ditangani</string>
@@ -203,4 +204,14 @@
     <string name="btn_batal">Batal</string>
     <string name="judul_hapus">Hapus Data</string>
     <string name="gagal_hapus">Gagal Menghapus</string>
+    <string name="berhasil">Berhasil</string>
+    <string name="pesan_perangkat_disimpan">Data perangkat berhasil disimpan.</string>
+    <string name="pesan_perangkat_dihapus">Data perangkat berhasil dihapus.</string>
+    <string name="pesan_layanan_disimpan">Data layanan berhasil disimpan.</string>
+    <string name="pesan_layanan_dihapus">Data layanan berhasil dihapus.</string>
+    <string name="pesan_sparepart_disimpan">Data sparepart berhasil disimpan.</string>
+    <string name="pesan_sparepart_dihapus">Data sparepart berhasil dihapus.</string>
+    <string name="pesan_pengaduan_terkirim">Pengaduan berhasil dikirim dan akan dianalisis Admin.</string>
+    <string name="pesan_pengaduan_dihapus">Pengaduan berhasil dihapus.</string>
+    <string name="pesan_invoice_dihapus">Invoice berhasil dihapus. Status pengaduan kembali menjadi Diadukan.</string>
 </resources>
