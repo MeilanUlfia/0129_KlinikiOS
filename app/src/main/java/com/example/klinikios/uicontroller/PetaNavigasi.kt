@@ -4,6 +4,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -19,7 +20,10 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.klinikios.R
 import com.example.klinikios.modeldata.Peran
+import com.example.klinikios.uicontroller.route.DestinasiAnalisisPengaduan
+import com.example.klinikios.uicontroller.route.DestinasiDashboardPengaduan
 import com.example.klinikios.uicontroller.route.DestinasiDataMaster
+import com.example.klinikios.uicontroller.route.DestinasiDetailInvoice
 import com.example.klinikios.uicontroller.route.DestinasiDetailPengaduan
 import com.example.klinikios.uicontroller.route.DestinasiEditLayanan
 import com.example.klinikios.uicontroller.route.DestinasiEditPengaduan
@@ -29,6 +33,7 @@ import com.example.klinikios.uicontroller.route.DestinasiEntryLayanan
 import com.example.klinikios.uicontroller.route.DestinasiEntryPengaduan
 import com.example.klinikios.uicontroller.route.DestinasiEntryPerangkat
 import com.example.klinikios.uicontroller.route.DestinasiEntrySparepart
+import com.example.klinikios.uicontroller.route.DestinasiInvoice
 import com.example.klinikios.uicontroller.route.DestinasiLayanan
 import com.example.klinikios.uicontroller.route.DestinasiLogin
 import com.example.klinikios.uicontroller.route.DestinasiPengaduanSaya
@@ -37,7 +42,12 @@ import com.example.klinikios.uicontroller.route.DestinasiProfil
 import com.example.klinikios.uicontroller.route.DestinasiRegistrasi
 import com.example.klinikios.uicontroller.route.DestinasiSparepart
 import com.example.klinikios.uicontroller.route.DestinasiSplash
+import com.example.klinikios.uicontroller.route.DestinasiTerbitkanInvoice
+import com.example.klinikios.uicontroller.route.DestinasiUbahInvoice
+import com.example.klinikios.view.AnalisisPengaduanScreen
+import com.example.klinikios.view.DashboardPengaduanScreen
 import com.example.klinikios.view.DataMasterScreen
+import com.example.klinikios.view.DetailInvoiceScreen
 import com.example.klinikios.view.DetailPengaduanScreen
 import com.example.klinikios.view.EditLayananScreen
 import com.example.klinikios.view.EditPengaduanScreen
@@ -47,6 +57,7 @@ import com.example.klinikios.view.EntryLayananScreen
 import com.example.klinikios.view.EntryPengaduanScreen
 import com.example.klinikios.view.EntryPerangkatScreen
 import com.example.klinikios.view.EntrySparepartScreen
+import com.example.klinikios.view.InvoiceScreen
 import com.example.klinikios.view.LayananScreen
 import com.example.klinikios.view.LoginScreen
 import com.example.klinikios.view.MenuNavigasi
@@ -57,10 +68,14 @@ import com.example.klinikios.view.ProfilScreen
 import com.example.klinikios.view.RegistrasiScreen
 import com.example.klinikios.view.SparepartScreen
 import com.example.klinikios.view.SplashScreen
+import com.example.klinikios.view.TerbitkanInvoiceScreen
+import com.example.klinikios.view.UbahInvoiceScreen
 
-// Menu navigasi bawah Admin, menu Pengaduan dan Invoice ditambahkan bersama fiturnya
+// Menu navigasi bawah Admin
 private val menuAdmin = listOf(
+    MenuNavigasi(DestinasiDashboardPengaduan.route, R.string.menu_pengaduan, Icons.Default.Home),
     MenuNavigasi(DestinasiDataMaster.route, R.string.menu_data_master, Icons.AutoMirrored.Filled.List),
+    MenuNavigasi(DestinasiInvoice.route, R.string.menu_invoice, Icons.Default.ShoppingCart),
     MenuNavigasi(DestinasiProfil.route, R.string.menu_profil, Icons.Default.Person)
 )
 
@@ -72,7 +87,7 @@ private val menuPelanggan = listOf(
 
 // Halaman awal setelah login sesuai peran
 private fun ruteBeranda(peran: String): String =
-    if (peran == Peran.ADMIN) DestinasiDataMaster.route else DestinasiPengaduanSaya.route
+    if (peran == Peran.ADMIN) DestinasiDashboardPengaduan.route else DestinasiPengaduanSaya.route
 
 // Titik awal tampilan aplikasi
 @Composable
@@ -330,6 +345,92 @@ fun HostNavigasi(
         ) {
             EditPengaduanScreen(
                 navigateBack = { navController.popBackStack(DestinasiDetailPengaduan.routeWithArgs, inclusive = false) },
+                navigateToLogin = keLogin
+            )
+        }
+
+        // Dashboard Pengaduan, beranda Admin
+        composable(DestinasiDashboardPengaduan.route) {
+            DashboardPengaduanScreen(
+                navigateToAnalisis = { id ->
+                    navController.navigate("${DestinasiAnalisisPengaduan.route}/$id") { launchSingleTop = true }
+                },
+                navigateToLogin = keLogin,
+                navigasiBawah = navigasiBawah
+            )
+        }
+
+        // Detail dan analisis pengaduan Admin
+        composable(
+            route = DestinasiAnalisisPengaduan.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiAnalisisPengaduan.itemIdArg) {
+                type = NavType.IntType
+            })
+        ) {
+            AnalisisPengaduanScreen(
+                navigateToTerbitkan = { idPengaduan, idLayanan ->
+                    navController.navigate("${DestinasiTerbitkanInvoice.route}/$idPengaduan/$idLayanan") {
+                        launchSingleTop = true
+                    }
+                },
+                navigateToInvoice = { id ->
+                    navController.navigate("${DestinasiDetailInvoice.route}/$id") { launchSingleTop = true }
+                },
+                navigateBack = { navController.popBackStack(DestinasiDashboardPengaduan.route, inclusive = false) },
+                navigateToLogin = keLogin
+            )
+        }
+
+        // Terbitkan invoice, kembali ke detail pengaduan setelah terbit
+        composable(
+            route = DestinasiTerbitkanInvoice.routeWithArgs,
+            arguments = listOf(
+                navArgument(DestinasiTerbitkanInvoice.idPengaduanArg) { type = NavType.IntType },
+                navArgument(DestinasiTerbitkanInvoice.idLayananArg) { type = NavType.IntType }
+            )
+        ) {
+            TerbitkanInvoiceScreen(
+                navigateBack = { navController.popBackStack(DestinasiAnalisisPengaduan.routeWithArgs, inclusive = false) },
+                navigateToLogin = keLogin
+            )
+        }
+
+        // Kelola Invoice Admin
+        composable(DestinasiInvoice.route) {
+            InvoiceScreen(
+                navigateToDetail = { id ->
+                    navController.navigate("${DestinasiDetailInvoice.route}/$id") { launchSingleTop = true }
+                },
+                navigateToLogin = keLogin,
+                navigasiBawah = navigasiBawah
+            )
+        }
+
+        // Detail invoice Admin, kembali ke halaman sebelumnya setelah dihapus
+        composable(
+            route = DestinasiDetailInvoice.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiDetailInvoice.itemIdArg) {
+                type = NavType.IntType
+            })
+        ) {
+            DetailInvoiceScreen(
+                navigateToUbah = { id ->
+                    navController.navigate("${DestinasiUbahInvoice.route}/$id") { launchSingleTop = true }
+                },
+                navigateBack = { navController.navigateUp() },
+                navigateToLogin = keLogin
+            )
+        }
+
+        // Ubah biaya invoice, kembali ke detail invoice setelah tersimpan
+        composable(
+            route = DestinasiUbahInvoice.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiUbahInvoice.itemIdArg) {
+                type = NavType.IntType
+            })
+        ) {
+            UbahInvoiceScreen(
+                navigateBack = { navController.popBackStack(DestinasiDetailInvoice.routeWithArgs, inclusive = false) },
                 navigateToLogin = keLogin
             )
         }
