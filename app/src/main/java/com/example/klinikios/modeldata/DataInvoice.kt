@@ -44,3 +44,10 @@ data class UbahInvoiceRequest(
     @SerialName("harga_sparepart") val hargaSparepart: Int,
     @SerialName("alasan_perubahan") val alasanPerubahan: String
 )
+
+// Isi berkas JSON Invoice Tersimpan: salinan invoice dan waktu penyimpanan dalam milidetik
+@Serializable
+data class InvoiceTersimpan(
+    val invoice: DataInvoice,
+    @SerialName("tanggal_disimpan") val tanggalDisimpan: Long
+)
