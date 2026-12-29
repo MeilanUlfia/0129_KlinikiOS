@@ -43,6 +43,7 @@
     <string name="menu_pengaduan_saya">Pengaduan Saya</string>
     <string name="menu_pengaduan">Pengaduan</string>
     <string name="menu_invoice">Invoice</string>
+    <string name="menu_invoice_tersimpan">Invoice Tersimpan</string>
 
     <!-- Data Master -->
     <string name="judul_data_master">Data Master</string>
@@ -172,6 +173,17 @@
     <string name="konfirmasi_hapus_invoice">Hapus invoice %1$s? Status pengaduan kembali menjadi Diadukan dan pelanggan menerima catatan pembatalan.</string>
     <string name="error_alasan">Alasan perubahan harus 10–500 karakter</string>
     <string name="error_alasan_huruf">Alasan perubahan harus memuat huruf</string>
+
+    <!-- Invoice Pelanggan dan Invoice Tersimpan -->
+    <string name="judul_invoice_tersimpan">Invoice Tersimpan</string>
+    <string name="judul_detail_invoice_tersimpan">Detail Invoice Tersimpan</string>
+    <string name="btn_simpan_ke_perangkat">Simpan ke Perangkat</string>
+    <string name="berhasil_disimpan">Berhasil Disimpan</string>
+    <string name="pesan_berhasil_simpan">Invoice berhasil disimpan ke perangkat dan dapat dibuka di Invoice Tersimpan tanpa internet.</string>
+    <string name="gagal_simpan_berkas">Invoice gagal disimpan ke perangkat</string>
+    <string name="file_tidak_dapat_dibuka">File tidak dapat dibuka</string>
+    <string name="disimpan_pada">Disimpan %1$s</string>
+    <string name="keterangan_salinan">Salinan disimpan pada %1$s. Data dapat berbeda apabila invoice telah diperbarui Admin.</string>
 
     <!-- Umum -->
     <string name="kembali">Kembali</string>
