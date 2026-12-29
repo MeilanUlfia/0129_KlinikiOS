@@ -99,5 +99,39 @@ object PenyediaViewModel {
                 aplikasiKlinikiOS().container.repositoryPengaduan
             )
         }
+
+        initializer { DashboardPengaduanViewModel(aplikasiKlinikiOS().container.repositoryPengaduan) }
+
+        initializer {
+            AnalisisPengaduanViewModel(
+                createSavedStateHandle(),
+                aplikasiKlinikiOS().container.repositoryPengaduan,
+                aplikasiKlinikiOS().container.repositoryLayanan
+            )
+        }
+
+        initializer {
+            TerbitkanInvoiceViewModel(
+                createSavedStateHandle(),
+                aplikasiKlinikiOS().container.repositoryPengaduan,
+                aplikasiKlinikiOS().container.repositoryInvoice
+            )
+        }
+
+        initializer { InvoiceViewModel(aplikasiKlinikiOS().container.repositoryInvoice) }
+
+        initializer {
+            DetailInvoiceViewModel(
+                createSavedStateHandle(),
+                aplikasiKlinikiOS().container.repositoryInvoice
+            )
+        }
+
+        initializer {
+            UbahInvoiceViewModel(
+                createSavedStateHandle(),
+                aplikasiKlinikiOS().container.repositoryInvoice
+            )
+        }
     }
 }
