@@ -2,6 +2,7 @@ package com.example.klinikios.uicontroller
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -19,30 +20,38 @@ import androidx.navigation.navArgument
 import com.example.klinikios.R
 import com.example.klinikios.modeldata.Peran
 import com.example.klinikios.uicontroller.route.DestinasiDataMaster
+import com.example.klinikios.uicontroller.route.DestinasiDetailPengaduan
 import com.example.klinikios.uicontroller.route.DestinasiEditLayanan
+import com.example.klinikios.uicontroller.route.DestinasiEditPengaduan
 import com.example.klinikios.uicontroller.route.DestinasiEditPerangkat
 import com.example.klinikios.uicontroller.route.DestinasiEditSparepart
 import com.example.klinikios.uicontroller.route.DestinasiEntryLayanan
+import com.example.klinikios.uicontroller.route.DestinasiEntryPengaduan
 import com.example.klinikios.uicontroller.route.DestinasiEntryPerangkat
 import com.example.klinikios.uicontroller.route.DestinasiEntrySparepart
 import com.example.klinikios.uicontroller.route.DestinasiLayanan
 import com.example.klinikios.uicontroller.route.DestinasiLogin
+import com.example.klinikios.uicontroller.route.DestinasiPengaduanSaya
 import com.example.klinikios.uicontroller.route.DestinasiPerangkat
 import com.example.klinikios.uicontroller.route.DestinasiProfil
 import com.example.klinikios.uicontroller.route.DestinasiRegistrasi
 import com.example.klinikios.uicontroller.route.DestinasiSparepart
 import com.example.klinikios.uicontroller.route.DestinasiSplash
 import com.example.klinikios.view.DataMasterScreen
+import com.example.klinikios.view.DetailPengaduanScreen
 import com.example.klinikios.view.EditLayananScreen
+import com.example.klinikios.view.EditPengaduanScreen
 import com.example.klinikios.view.EditPerangkatScreen
 import com.example.klinikios.view.EditSparepartScreen
 import com.example.klinikios.view.EntryLayananScreen
+import com.example.klinikios.view.EntryPengaduanScreen
 import com.example.klinikios.view.EntryPerangkatScreen
 import com.example.klinikios.view.EntrySparepartScreen
 import com.example.klinikios.view.LayananScreen
 import com.example.klinikios.view.LoginScreen
 import com.example.klinikios.view.MenuNavigasi
 import com.example.klinikios.view.NavigasiBawah
+import com.example.klinikios.view.PengaduanSayaScreen
 import com.example.klinikios.view.PerangkatScreen
 import com.example.klinikios.view.ProfilScreen
 import com.example.klinikios.view.RegistrasiScreen
@@ -55,9 +64,15 @@ private val menuAdmin = listOf(
     MenuNavigasi(DestinasiProfil.route, R.string.menu_profil, Icons.Default.Person)
 )
 
+// Menu navigasi bawah Pelanggan, menu Invoice Tersimpan ditambahkan bersama fiturnya
+private val menuPelanggan = listOf(
+    MenuNavigasi(DestinasiPengaduanSaya.route, R.string.menu_pengaduan_saya, Icons.Default.Home),
+    MenuNavigasi(DestinasiProfil.route, R.string.menu_profil, Icons.Default.Person)
+)
+
 // Halaman awal setelah login sesuai peran
 private fun ruteBeranda(peran: String): String =
-    if (peran == Peran.ADMIN) DestinasiDataMaster.route else DestinasiProfil.route
+    if (peran == Peran.ADMIN) DestinasiDataMaster.route else DestinasiPengaduanSaya.route
 
 // Titik awal tampilan aplikasi
 @Composable
@@ -98,7 +113,7 @@ fun HostNavigasi(
     // Navigasi bawah yang ditampilkan pada halaman utama setiap peran
     val navigasiBawah: @Composable () -> Unit = {
         NavigasiBawah(
-            menu = if (peranAktif == Peran.ADMIN) menuAdmin else emptyList(),
+            menu = if (peranAktif == Peran.ADMIN) menuAdmin else menuPelanggan,
             ruteAktif = entriAktif?.destination?.route,
             onPilih = { rute ->
                 navController.navigate(rute) {
@@ -264,6 +279,57 @@ fun HostNavigasi(
         ) {
             EditSparepartScreen(
                 navigateBack = { navController.popBackStack(DestinasiSparepart.route, inclusive = false) },
+                navigateToLogin = keLogin
+            )
+        }
+
+        // Pengaduan Saya, beranda Pelanggan
+        composable(DestinasiPengaduanSaya.route) {
+            PengaduanSayaScreen(
+                navigateToEntry = {
+                    navController.navigate(DestinasiEntryPengaduan.route) { launchSingleTop = true }
+                },
+                navigateToDetail = { id ->
+                    navController.navigate("${DestinasiDetailPengaduan.route}/$id") { launchSingleTop = true }
+                },
+                navigateToLogin = keLogin,
+                navigasiBawah = navigasiBawah
+            )
+        }
+
+        // Buat pengaduan, kembali ke Pengaduan Saya setelah terkirim
+        composable(DestinasiEntryPengaduan.route) {
+            EntryPengaduanScreen(
+                navigateBack = { navController.popBackStack(DestinasiPengaduanSaya.route, inclusive = false) },
+                navigateToLogin = keLogin
+            )
+        }
+
+        // Detail pengaduan Pelanggan
+        composable(
+            route = DestinasiDetailPengaduan.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiDetailPengaduan.itemIdArg) {
+                type = NavType.IntType
+            })
+        ) {
+            DetailPengaduanScreen(
+                navigateToEdit = { id ->
+                    navController.navigate("${DestinasiEditPengaduan.route}/$id") { launchSingleTop = true }
+                },
+                navigateBack = { navController.popBackStack(DestinasiPengaduanSaya.route, inclusive = false) },
+                navigateToLogin = keLogin
+            )
+        }
+
+        // Ubah pengaduan, kembali ke detail setelah tersimpan
+        composable(
+            route = DestinasiEditPengaduan.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiEditPengaduan.itemIdArg) {
+                type = NavType.IntType
+            })
+        ) {
+            EditPengaduanScreen(
+                navigateBack = { navController.popBackStack(DestinasiDetailPengaduan.routeWithArgs, inclusive = false) },
                 navigateToLogin = keLogin
             )
         }
