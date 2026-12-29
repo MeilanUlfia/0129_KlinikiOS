@@ -41,6 +41,8 @@
     <string name="menu_data_master">Data Master</string>
     <string name="menu_profil">Profil</string>
     <string name="menu_pengaduan_saya">Pengaduan Saya</string>
+    <string name="menu_pengaduan">Pengaduan</string>
+    <string name="menu_invoice">Invoice</string>
 
     <!-- Data Master -->
     <string name="judul_data_master">Data Master</string>
@@ -130,6 +132,46 @@
     <string name="error_keluhan_huruf">Keluhan harus memuat huruf</string>
     <string name="error_jenis_foto">Foto harus berformat JPG atau PNG</string>
     <string name="error_ukuran_foto">Ukuran foto maksimal 4 MB</string>
+
+    <!-- Pengaduan dan analisis Admin -->
+    <string name="judul_dashboard_pengaduan">Dashboard Pengaduan</string>
+    <string name="judul_analisis_pengaduan">Detail Pengaduan</string>
+    <string name="cari_pengaduan">Cari nama pelanggan, model, atau keluhan</string>
+    <string name="judul_analisis">Analisis Pengaduan</string>
+    <string name="layanan_terakhir">Layanan Hasil Analisis</string>
+    <string name="btn_cek_sparepart">Cek Sparepart</string>
+    <string name="sparepart_tersedia">Sparepart tersedia</string>
+    <string name="sparepart_tidak_tersedia">Sparepart tidak tersedia</string>
+    <string name="total">Total</string>
+    <string name="btn_terbitkan_invoice">Terbitkan Invoice</string>
+    <string name="btn_tidak_bisa_ditangani">Tetapkan Tidak Bisa Ditangani</string>
+    <string name="keterangan_perlu_cek">Kerusakan tidak dapat dipastikan atau hanya membutuhkan jasa?</string>
+    <string name="btn_perlu_cek">Tetapkan Perlu Cek Langsung</string>
+    <string name="catatan_admin_opsional">Catatan Admin (opsional)</string>
+    <string name="contoh_catatan">Contoh: perkiraan biaya Rp200.000–Rp400.000</string>
+    <string name="sudah_ada_invoice">Pengaduan ini sudah memiliki invoice, sehingga analisis tidak tersedia.</string>
+    <string name="btn_lihat_invoice">Lihat Invoice</string>
+    <string name="error_catatan_panjang">Catatan Admin maksimal 500 karakter</string>
+    <string name="error_catatan_huruf">Catatan Admin harus memuat huruf</string>
+
+    <!-- Invoice -->
+    <string name="judul_terbitkan_invoice">Terbitkan Invoice</string>
+    <string name="judul_kelola_invoice">Kelola Invoice</string>
+    <string name="judul_detail_invoice">Invoice</string>
+    <string name="judul_ubah_invoice">Ubah Invoice</string>
+    <string name="cari_invoice">Cari nomor invoice atau nama pelanggan</string>
+    <string name="tanggal_terbit">Tanggal Terbit</string>
+    <string name="pelanggan">Pelanggan</string>
+    <string name="rincian_biaya">Rincian Biaya</string>
+    <string name="keterangan_salinan_master">Nama perangkat, layanan, dan sparepart disalin ke invoice. Biaya dapat disesuaikan sebelum diterbitkan.</string>
+    <string name="keterangan_bukan_bukti">Dokumen ini bukan bukti pembayaran. Nota pembayaran diberikan di konter setelah perbaikan.</string>
+    <string name="invoice_diubah_pada">Invoice diperbarui pada %1$s</string>
+    <string name="alasan_perubahan">Alasan Perubahan</string>
+    <string name="contoh_alasan">Contoh: harga sparepart dari pemasok naik</string>
+    <string name="btn_terbitkan">Terbitkan</string>
+    <string name="konfirmasi_hapus_invoice">Hapus invoice %1$s? Status pengaduan kembali menjadi Diadukan dan pelanggan menerima catatan pembatalan.</string>
+    <string name="error_alasan">Alasan perubahan harus 10–500 karakter</string>
+    <string name="error_alasan_huruf">Alasan perubahan harus memuat huruf</string>
 
     <!-- Umum -->
     <string name="kembali">Kembali</string>
