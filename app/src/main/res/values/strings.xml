@@ -40,6 +40,7 @@
     <!-- Navigasi bawah -->
     <string name="menu_data_master">Data Master</string>
     <string name="menu_profil">Profil</string>
+    <string name="menu_pengaduan_saya">Pengaduan Saya</string>
 
     <!-- Data Master -->
     <string name="judul_data_master">Data Master</string>
@@ -91,6 +92,44 @@
     <string name="error_nama_sparepart">Nama sparepart harus 3–150 karakter</string>
     <string name="error_nama_sparepart_karakter">Nama sparepart harus memuat huruf dan hanya boleh berisi huruf, angka, spasi, titik, tanda hubung, atau tanda kurung</string>
     <string name="error_harga_sparepart">Harga sparepart harus Rp1–Rp50.000.000</string>
+
+    <!-- Pengaduan Pelanggan -->
+    <string name="judul_pengaduan_saya">Pengaduan Saya</string>
+    <string name="judul_buat_pengaduan">Buat Pengaduan</string>
+    <string name="judul_ubah_pengaduan">Ubah Pengaduan</string>
+    <string name="judul_detail_pengaduan">Detail Pengaduan</string>
+    <string name="sapaan">Halo, %1$s</string>
+    <string name="deskripsi_pengaduan_saya">Laporkan kerusakan iPhone atau iPad kamu, Admin akan menganalisis dan memberi estimasi biaya.</string>
+    <string name="judul_kartu_buat_pengaduan">Ada kerusakan pada perangkat?</string>
+    <string name="riwayat_pengaduan">Riwayat Pengaduan</string>
+    <string name="invoice_diperbarui">Invoice diperbarui</string>
+    <string name="model_perangkat">Model Perangkat</string>
+    <string name="ketik_model">Ketik atau pilih model</string>
+    <string name="keluhan">Keluhan</string>
+    <string name="contoh_keluhan">Ceritakan kerusakannya, misalnya layar bergaris setelah terjatuh</string>
+    <string name="jumlah_karakter">%1$d/%2$d</string>
+    <string name="foto_kerusakan">Foto Kerusakan (opsional)</string>
+    <string name="keterangan_foto">JPG atau PNG, maksimal 4 MB, dipilih dari galeri</string>
+    <string name="deskripsi_foto">Foto kerusakan</string>
+    <string name="ketuk_perbesar">Ketuk foto untuk memperbesar</string>
+    <string name="btn_pilih_foto">Pilih Foto dari Galeri</string>
+    <string name="btn_ganti_foto">Ganti Foto</string>
+    <string name="btn_hapus_foto">Hapus Foto</string>
+    <string name="btn_kirim_pengaduan">Kirim Pengaduan</string>
+    <string name="btn_tutup">Tutup</string>
+    <string name="tanggal_pengaduan">Tanggal Pengaduan</string>
+    <string name="catatan_admin">Catatan Admin</string>
+    <string name="format_tanggal_wib">%1$s WIB</string>
+    <string name="keterangan_diadukan">Menunggu dianalisis Admin. Kamu masih dapat mengubah atau menghapus pengaduan ini.</string>
+    <string name="catatan_bawaan_perlu_cek">Kerusakan perlu diperiksa langsung. Silakan bawa perangkat ke konter.</string>
+    <string name="catatan_bawaan_tidak_bisa">Mohon maaf, sparepart untuk perbaikan ini belum tersedia di konter kami.</string>
+    <string name="konfirmasi_hapus_pengaduan">Hapus pengaduan ini? Foto kerusakan juga ikut dihapus dan data tidak dapat dikembalikan.</string>
+    <string name="pengaduan_tidak_bisa_diubah">Pengaduan hanya dapat diubah saat berstatus Diadukan</string>
+    <string name="error_pilih_model">Model perangkat wajib dipilih dari daftar</string>
+    <string name="error_keluhan">Keluhan harus 10–1000 karakter</string>
+    <string name="error_keluhan_huruf">Keluhan harus memuat huruf</string>
+    <string name="error_jenis_foto">Foto harus berformat JPG atau PNG</string>
+    <string name="error_ukuran_foto">Ukuran foto maksimal 4 MB</string>
 
     <!-- Umum -->
     <string name="kembali">Kembali</string>

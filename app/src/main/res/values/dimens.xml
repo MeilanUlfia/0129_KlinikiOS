@@ -13,4 +13,5 @@
     <dimen name="ikon_besar">72dp</dimen>
     <dimen name="ikon_menu">40dp</dimen>
     <dimen name="ruang_fab">88dp</dimen>
+    <dimen name="tinggi_foto">220dp</dimen>
 </resources>
