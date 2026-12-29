@@ -49,6 +49,10 @@ class TerbitkanInvoiceViewModel(
     var statusSimpan: StatusProses by mutableStateOf(StatusProses.Idle)
         private set
 
+    // Id invoice yang baru diterbitkan, dipakai untuk membuka halaman invoice tersebut
+    var idInvoiceBaru by mutableStateOf<Int?>(null)
+        private set
+
     init {
         loadSparepart()
     }
@@ -114,7 +118,7 @@ class TerbitkanInvoiceViewModel(
                     hargaSparepart = detail.hargaSparepart.toIntOrNull() ?: 0,
                     catatanAdmin = catatan.trim().ifBlank { null }
                 )
-            )
+            ).also { respon -> idInvoiceBaru = respon.body()?.data?.idInvoice }
         }
     }
 }

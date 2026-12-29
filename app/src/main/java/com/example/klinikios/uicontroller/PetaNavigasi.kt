@@ -392,7 +392,7 @@ fun HostNavigasi(
             )
         }
 
-        // Terbitkan invoice, kembali ke detail pengaduan setelah terbit
+        // Terbitkan invoice, setelah terbit membuka invoice yang baru diterbitkan
         composable(
             route = DestinasiTerbitkanInvoice.routeWithArgs,
             arguments = listOf(
@@ -401,6 +401,11 @@ fun HostNavigasi(
             )
         ) {
             TerbitkanInvoiceScreen(
+                navigateToInvoice = { id ->
+                    navController.navigate("${DestinasiDetailInvoice.route}/$id") {
+                        popUpTo(DestinasiTerbitkanInvoice.routeWithArgs) { inclusive = true }
+                    }
+                },
                 navigateBack = { navController.popBackStack(DestinasiAnalisisPengaduan.routeWithArgs, inclusive = false) },
                 navigateToLogin = keLogin
             )

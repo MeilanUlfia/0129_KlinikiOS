@@ -31,10 +31,11 @@ import com.example.klinikios.viewmodel.TerbitkanInvoiceViewModel
 import com.example.klinikios.viewmodel.UIStateBiaya
 import kotlinx.coroutines.launch
 
-// Form terbitkan invoice yang terisi otomatis dari data perangkat, layanan, dan sparepart
+// Form terbitkan invoice yang terisi otomatis, setelah terbit langsung membuka invoice tersebut
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TerbitkanInvoiceScreen(
+    navigateToInvoice: (Int) -> Unit,
     navigateBack: () -> Unit,
     navigateToLogin: () -> Unit,
     modifier: Modifier = Modifier,
@@ -49,7 +50,7 @@ fun TerbitkanInvoiceScreen(
 
     LaunchedEffect(statusMuat, statusSimpan) {
         when {
-            statusSimpan is StatusProses.Success -> navigateBack()
+            statusSimpan is StatusProses.Success -> viewModel.idInvoiceBaru?.let(navigateToInvoice) ?: navigateBack()
             statusSimpan is StatusProses.SesiBerakhir || statusMuat is StatusMuat.SesiBerakhir -> navigateToLogin()
         }
     }
