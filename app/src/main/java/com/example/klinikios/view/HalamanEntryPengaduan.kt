@@ -78,7 +78,6 @@ fun EntryPengaduanScreen(
 
     LaunchedEffect(statusMuat, statusSimpan) {
         when {
-            statusSimpan is StatusProses.Success -> navigateBack()
             statusSimpan is StatusProses.SesiBerakhir || statusMuat is StatusMuat.SesiBerakhir -> navigateToLogin()
         }
     }
@@ -117,6 +116,10 @@ fun EntryPengaduanScreen(
                     .fillMaxWidth()
             )
         }
+    }
+
+    if (statusSimpan is StatusProses.Success) {
+        DialogBerhasil(pesan = stringResource(R.string.pesan_pengaduan_terkirim), onSelesai = navigateBack)
     }
 }
 

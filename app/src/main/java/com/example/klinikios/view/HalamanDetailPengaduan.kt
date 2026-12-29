@@ -79,7 +79,6 @@ fun DetailPengaduanScreen(
 
     LaunchedEffect(statusMuat, statusHapus) {
         when {
-            statusHapus is StatusProses.Success -> navigateBack()
             statusHapus is StatusProses.SesiBerakhir || statusMuat is StatusMuat.SesiBerakhir -> navigateToLogin()
         }
     }
@@ -161,6 +160,10 @@ fun DetailPengaduanScreen(
             pesan = statusHapus.pesanServer ?: stringResource(statusHapus.pesanRes),
             onTutup = viewModel::selesaiHapus
         )
+    }
+
+    if (statusHapus is StatusProses.Success) {
+        DialogBerhasil(pesan = stringResource(R.string.pesan_pengaduan_dihapus), onSelesai = navigateBack)
     }
 }
 
