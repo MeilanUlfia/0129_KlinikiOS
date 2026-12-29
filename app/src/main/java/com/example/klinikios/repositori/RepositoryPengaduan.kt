@@ -4,8 +4,11 @@ import android.content.ContentResolver
 import android.net.Uri
 import android.provider.OpenableColumns
 import com.example.klinikios.apiservice.ServiceApiPengaduan
+import com.example.klinikios.modeldata.AnalisisRequest
+import com.example.klinikios.modeldata.DataCekSparepart
 import com.example.klinikios.modeldata.DataPengaduan
 import com.example.klinikios.modeldata.ResponseApi
+import com.example.klinikios.modeldata.RingkasanPengaduan
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.MediaType.Companion.toMediaType
@@ -30,6 +33,9 @@ interface RepositoryPengaduan {
         hapusFoto: Boolean
     ): Response<ResponseApi<DataPengaduan>>
     suspend fun hapusPengaduan(id: Int): Response<Void>
+    suspend fun ringkasanPengaduan(): Response<ResponseApi<RingkasanPengaduan>>
+    suspend fun cekSparepart(id: Int, idLayanan: Int): Response<ResponseApi<DataCekSparepart>>
+    suspend fun analisisPengaduan(id: Int, analisisRequest: AnalisisRequest): Response<ResponseApi<DataPengaduan>>
     fun infoFoto(uri: Uri): InfoFoto
 }
 
@@ -87,6 +93,18 @@ class JaringanRepositoryPengaduan(
     // Menghapus pengaduan
     override suspend fun hapusPengaduan(id: Int) =
         serviceApiPengaduan.hapusPengaduan(id)
+
+    // Mengambil jumlah pengaduan per status
+    override suspend fun ringkasanPengaduan() =
+        serviceApiPengaduan.ringkasanPengaduan()
+
+    // Mencari sparepart untuk perangkat pengaduan dan layanan yang dipilih
+    override suspend fun cekSparepart(id: Int, idLayanan: Int) =
+        serviceApiPengaduan.cekSparepart(id, idLayanan)
+
+    // Menyimpan hasil analisis tanpa invoice
+    override suspend fun analisisPengaduan(id: Int, analisisRequest: AnalisisRequest) =
+        serviceApiPengaduan.analisisPengaduan(id, analisisRequest)
 
     // Membaca jenis dan ukuran foto untuk divalidasi sebelum dikirim
     override fun infoFoto(uri: Uri): InfoFoto {
