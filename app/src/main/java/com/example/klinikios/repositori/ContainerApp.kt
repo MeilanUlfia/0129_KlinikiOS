@@ -5,6 +5,7 @@ import android.content.Context
 import com.example.klinikios.BuildConfig
 import com.example.klinikios.apiservice.ServiceApiAuth
 import com.example.klinikios.apiservice.ServiceApiLayanan
+import com.example.klinikios.apiservice.ServiceApiPengaduan
 import com.example.klinikios.apiservice.ServiceApiPerangkat
 import com.example.klinikios.apiservice.ServiceApiSparepart
 import com.example.klinikios.modeldata.RefreshRequest
@@ -24,6 +25,7 @@ interface ContainerApp {
     val repositoryPerangkat: RepositoryPerangkat
     val repositoryLayanan: RepositoryLayanan
     val repositorySparepart: RepositorySparepart
+    val repositoryPengaduan: RepositoryPengaduan
 }
 
 class DefaultContainerApp(context: Context) : ContainerApp {
@@ -47,6 +49,9 @@ class DefaultContainerApp(context: Context) : ContainerApp {
 
     // Satu sesi dipakai bersama oleh semua repository
     private val sesiLogin = SesiLogin(context)
+
+    // Dipakai untuk membaca foto yang dipilih dari galeri
+    private val contentResolver = context.contentResolver
 
     // Membuat Retrofit dengan klien OkHttp tertentu
     private fun buatRetrofit(klien: OkHttpClient): Retrofit = Retrofit.Builder()
@@ -134,6 +139,14 @@ class DefaultContainerApp(context: Context) : ContainerApp {
 
     override val repositorySparepart: RepositorySparepart by lazy {
         JaringanRepositorySparepart(serviceApiSparepart)
+    }
+
+    private val serviceApiPengaduan: ServiceApiPengaduan by lazy {
+        retrofit.create(ServiceApiPengaduan::class.java)
+    }
+
+    override val repositoryPengaduan: RepositoryPengaduan by lazy {
+        JaringanRepositoryPengaduan(serviceApiPengaduan, contentResolver)
     }
 }
 
