@@ -43,7 +43,6 @@ fun EntrySparepartScreen(
 
     LaunchedEffect(statusMuat, statusSimpan) {
         when {
-            statusSimpan is StatusProses.Success -> navigateBack()
             statusSimpan is StatusProses.SesiBerakhir || statusMuat is StatusMuat.SesiBerakhir -> navigateToLogin()
         }
     }
@@ -79,6 +78,10 @@ fun EntrySparepartScreen(
                     .fillMaxWidth()
             )
         }
+    }
+
+    if (statusSimpan is StatusProses.Success) {
+        DialogBerhasil(pesan = stringResource(R.string.pesan_sparepart_disimpan), onSelesai = navigateBack)
     }
 }
 

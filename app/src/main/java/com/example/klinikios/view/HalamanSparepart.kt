@@ -155,6 +155,13 @@ fun SparepartScreen(
             onTutup = viewModel::selesaiHapus
         )
     }
+    if (statusHapus is StatusProses.Success) {
+        DialogPesan(
+            judulRes = R.string.berhasil,
+            pesan = stringResource(R.string.pesan_sparepart_dihapus),
+            onTutup = viewModel::selesaiHapus
+        )
+    }
 }
 
 // Kolom pencarian nama sparepart serta pilihan filter perangkat dan layanan
