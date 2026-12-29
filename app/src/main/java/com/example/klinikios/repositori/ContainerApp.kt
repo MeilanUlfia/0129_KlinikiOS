@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Context
 import com.example.klinikios.BuildConfig
 import com.example.klinikios.apiservice.ServiceApiAuth
+import com.example.klinikios.apiservice.ServiceApiInvoice
 import com.example.klinikios.apiservice.ServiceApiLayanan
 import com.example.klinikios.apiservice.ServiceApiPengaduan
 import com.example.klinikios.apiservice.ServiceApiPerangkat
@@ -26,6 +27,7 @@ interface ContainerApp {
     val repositoryLayanan: RepositoryLayanan
     val repositorySparepart: RepositorySparepart
     val repositoryPengaduan: RepositoryPengaduan
+    val repositoryInvoice: RepositoryInvoice
 }
 
 class DefaultContainerApp(context: Context) : ContainerApp {
@@ -147,6 +149,14 @@ class DefaultContainerApp(context: Context) : ContainerApp {
 
     override val repositoryPengaduan: RepositoryPengaduan by lazy {
         JaringanRepositoryPengaduan(serviceApiPengaduan, contentResolver)
+    }
+
+    private val serviceApiInvoice: ServiceApiInvoice by lazy {
+        retrofit.create(ServiceApiInvoice::class.java)
+    }
+
+    override val repositoryInvoice: RepositoryInvoice by lazy {
+        JaringanRepositoryInvoice(serviceApiInvoice)
     }
 }
 
