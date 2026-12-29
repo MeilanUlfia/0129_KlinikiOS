@@ -56,7 +56,6 @@ fun DetailInvoiceScreen(
 
     LaunchedEffect(statusMuat, statusHapus) {
         when {
-            statusHapus is StatusProses.Success -> navigateBack()
             statusHapus is StatusProses.SesiBerakhir || statusMuat is StatusMuat.SesiBerakhir -> navigateToLogin()
         }
     }
@@ -127,6 +126,10 @@ fun DetailInvoiceScreen(
             pesan = statusHapus.pesanServer ?: stringResource(statusHapus.pesanRes),
             onTutup = viewModel::selesaiHapus
         )
+    }
+
+    if (statusHapus is StatusProses.Success) {
+        DialogBerhasil(pesan = stringResource(R.string.pesan_invoice_dihapus), onSelesai = navigateBack)
     }
 }
 
