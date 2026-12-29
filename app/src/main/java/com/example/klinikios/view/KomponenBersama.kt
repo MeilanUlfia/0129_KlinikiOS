@@ -374,6 +374,22 @@ fun DialogKonfirmasiHapus(
     )
 }
 
+// Dialog pesan berhasil, halaman ditutup satu kali setelah OK ditekan
+@Composable
+fun DialogBerhasil(pesan: String, onSelesai: () -> Unit) {
+    var sudahDitutup by remember { mutableStateOf(false) }
+    if (!sudahDitutup) {
+        DialogPesan(
+            judulRes = R.string.berhasil,
+            pesan = pesan,
+            onTutup = {
+                sudahDitutup = true
+                onSelesai()
+            }
+        )
+    }
+}
+
 // Dialog pemberitahuan dengan satu tombol OK
 @Composable
 fun DialogPesan(
