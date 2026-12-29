@@ -1,10 +1,14 @@
 package com.example.klinikios.apiservice
 
+import com.example.klinikios.modeldata.AnalisisRequest
+import com.example.klinikios.modeldata.DataCekSparepart
 import com.example.klinikios.modeldata.DataPengaduan
 import com.example.klinikios.modeldata.ResponseApi
+import com.example.klinikios.modeldata.RingkasanPengaduan
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
 import retrofit2.Response
+import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.Multipart
@@ -51,4 +55,22 @@ interface ServiceApiPengaduan {
     // Menghapus pengaduan berstatus Diadukan
     @DELETE("pengaduan/{id}")
     suspend fun hapusPengaduan(@Path("id") id: Int): Response<Void>
+
+    // Mengambil jumlah pengaduan per status untuk dashboard Admin
+    @GET("pengaduan/ringkasan")
+    suspend fun ringkasanPengaduan(): Response<ResponseApi<RingkasanPengaduan>>
+
+    // Mencari sparepart untuk perangkat pengaduan dan layanan yang dipilih Admin
+    @GET("pengaduan/{id}/cek-sparepart")
+    suspend fun cekSparepart(
+        @Path("id") id: Int,
+        @Query("id_layanan") idLayanan: Int
+    ): Response<ResponseApi<DataCekSparepart>>
+
+    // Menyimpan hasil analisis Tidak Bisa Ditangani atau Perlu Cek Langsung
+    @PUT("pengaduan/{id}/analisis")
+    suspend fun analisisPengaduan(
+        @Path("id") id: Int,
+        @Body analisisRequest: AnalisisRequest
+    ): Response<ResponseApi<DataPengaduan>>
 }
