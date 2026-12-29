@@ -115,6 +115,7 @@ fun AnalisisPengaduanScreen(
                 } else {
                     FormAnalisis(
                         viewModel = viewModel,
+                        bolehTerbitkan = pengaduan.status == StatusPengaduan.DIADUKAN,
                         onTerbitkan = { navigateToTerbitkan(pengaduan.idPengaduan, viewModel.idLayanan) }
                     )
                 }
@@ -138,9 +139,11 @@ fun HasilAnalisisTerakhir(namaLayanan: String?, catatan: String?, modifier: Modi
 }
 
 // Pilihan layanan, Cek Sparepart, catatan, dan tombol penetapan hasil analisis
+// Invoice hanya dapat diterbitkan dari pengaduan berstatus Diadukan
 @Composable
 fun FormAnalisis(
     viewModel: AnalisisPengaduanViewModel,
+    bolehTerbitkan: Boolean,
     onTerbitkan: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -183,6 +186,7 @@ fun FormAnalisis(
             when (statusCek) {
                 is StatusCek.Tersedia -> HasilCekSparepart(
                     data = statusCek.data,
+                    bolehTerbitkan = bolehTerbitkan,
                     onTerbitkan = onTerbitkan,
                     enabled = !sedangProses
                 )
@@ -248,6 +252,7 @@ fun FormAnalisis(
 @Composable
 fun HasilCekSparepart(
     data: DataCekSparepart,
+    bolehTerbitkan: Boolean,
     onTerbitkan: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true
@@ -265,8 +270,16 @@ fun HasilCekSparepart(
         BarisBiaya(labelRes = R.string.biaya_jasa, nominal = data.biayaJasa)
         BarisBiaya(labelRes = R.string.harga_sparepart, nominal = data.hargaSparepart)
         BarisBiaya(labelRes = R.string.total, nominal = data.total, tebal = true)
-        Button(onClick = onTerbitkan, enabled = enabled, modifier = Modifier.fillMaxWidth()) {
-            Text(stringResource(R.string.btn_terbitkan_invoice))
+        if (bolehTerbitkan) {
+            Button(onClick = onTerbitkan, enabled = enabled, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.btn_terbitkan_invoice))
+            }
+        } else {
+            Text(
+                text = stringResource(R.string.invoice_hanya_diadukan),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }
