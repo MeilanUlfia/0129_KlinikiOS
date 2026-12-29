@@ -6,6 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -185,6 +186,17 @@ fun LabelStatus(status: String, modifier: Modifier = Modifier) {
                 vertical = dimensionResource(R.dimen.padding_extra_small)
             )
     )
+}
+
+// Satu baris rincian biaya, label di kiri dan nominal rupiah di kanan
+@Composable
+fun BarisBiaya(@StringRes labelRes: Int, nominal: Int, modifier: Modifier = Modifier, tebal: Boolean = false) {
+    val gaya = if (tebal) MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodyMedium
+    val ketebalan = if (tebal) FontWeight.SemiBold else FontWeight.Normal
+    Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(text = stringResource(labelRes), style = gaya, fontWeight = ketebalan, modifier = Modifier.weight(1f))
+        Text(text = teksRupiah(nominal), style = gaya, fontWeight = ketebalan)
+    }
 }
 
 // Kolom isian nominal rupiah, hanya menerima angka dan menampilkan format rupiah di bawahnya
