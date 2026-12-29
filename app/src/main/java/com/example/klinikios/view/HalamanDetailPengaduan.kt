@@ -16,6 +16,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -57,11 +58,12 @@ import com.example.klinikios.viewmodel.PenyediaViewModel
 import com.example.klinikios.viewmodel.StatusMuat
 import com.example.klinikios.viewmodel.StatusProses
 
-// Halaman detail pengaduan Pelanggan beserta ubah dan hapus saat masih Diadukan
+// Halaman detail pengaduan Pelanggan beserta ubah dan hapus saat masih Diadukan, atau Lihat Invoice saat Bisa Ditangani
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DetailPengaduanScreen(
     navigateToEdit: (Int) -> Unit,
+    navigateToInvoice: (Int) -> Unit,
     navigateBack: () -> Unit,
     navigateToLogin: () -> Unit,
     modifier: Modifier = Modifier,
@@ -113,6 +115,12 @@ fun DetailPengaduanScreen(
                 }
                 InfoPengaduan(pengaduan = pengaduan)
                 KotakCatatan(pengaduan = pengaduan)
+                val idInvoice = pengaduan.idInvoice
+                if (pengaduan.status == StatusPengaduan.BISA_DITANGANI && idInvoice != null) {
+                    Button(onClick = { navigateToInvoice(idInvoice) }, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(R.string.btn_lihat_invoice))
+                    }
+                }
                 if (pengaduan.status == StatusPengaduan.DIADUKAN) {
                     Row(horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_small))) {
                         OutlinedButton(
