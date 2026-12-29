@@ -70,5 +70,34 @@ object PenyediaViewModel {
                 aplikasiKlinikiOS().container.repositoryLayanan
             )
         }
+
+        initializer {
+            PengaduanSayaViewModel(
+                aplikasiKlinikiOS().container.repositoryPengaduan,
+                aplikasiKlinikiOS().container.repositoryAuth
+            )
+        }
+
+        initializer {
+            EntryPengaduanViewModel(
+                aplikasiKlinikiOS().container.repositoryPengaduan,
+                aplikasiKlinikiOS().container.repositoryPerangkat
+            )
+        }
+
+        initializer {
+            EditPengaduanViewModel(
+                createSavedStateHandle(),
+                aplikasiKlinikiOS().container.repositoryPengaduan,
+                aplikasiKlinikiOS().container.repositoryPerangkat
+            )
+        }
+
+        initializer {
+            DetailPengaduanViewModel(
+                createSavedStateHandle(),
+                aplikasiKlinikiOS().container.repositoryPengaduan
+            )
+        }
     }
 }
