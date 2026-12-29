@@ -28,6 +28,7 @@ interface ContainerApp {
     val repositorySparepart: RepositorySparepart
     val repositoryPengaduan: RepositoryPengaduan
     val repositoryInvoice: RepositoryInvoice
+    val repositoryInvoiceTersimpan: RepositoryInvoiceTersimpan
 }
 
 class DefaultContainerApp(context: Context) : ContainerApp {
@@ -54,6 +55,9 @@ class DefaultContainerApp(context: Context) : ContainerApp {
 
     // Dipakai untuk membaca foto yang dipilih dari galeri
     private val contentResolver = context.contentResolver
+
+    // Folder penyimpanan internal aplikasi untuk Invoice Tersimpan
+    private val folderAplikasi = context.filesDir
 
     // Membuat Retrofit dengan klien OkHttp tertentu
     private fun buatRetrofit(klien: OkHttpClient): Retrofit = Retrofit.Builder()
@@ -157,6 +161,10 @@ class DefaultContainerApp(context: Context) : ContainerApp {
 
     override val repositoryInvoice: RepositoryInvoice by lazy {
         JaringanRepositoryInvoice(serviceApiInvoice)
+    }
+
+    override val repositoryInvoiceTersimpan: RepositoryInvoiceTersimpan by lazy {
+        BerkasRepositoryInvoiceTersimpan(folderAplikasi, sesiLogin)
     }
 }
 
