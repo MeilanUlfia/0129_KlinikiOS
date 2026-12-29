@@ -145,6 +145,13 @@ fun LayananScreen(
             onTutup = viewModel::selesaiHapus
         )
     }
+    if (statusHapus is StatusProses.Success) {
+        DialogPesan(
+            judulRes = R.string.berhasil,
+            pesan = stringResource(R.string.pesan_layanan_dihapus),
+            onTutup = viewModel::selesaiHapus
+        )
+    }
 }
 
 // Daftar kartu layanan

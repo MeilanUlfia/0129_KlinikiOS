@@ -40,7 +40,6 @@ fun EntryLayananScreen(
 
     LaunchedEffect(statusSimpan) {
         when (statusSimpan) {
-            is StatusProses.Success -> navigateBack()
             is StatusProses.SesiBerakhir -> navigateToLogin()
             else -> Unit
         }
@@ -66,6 +65,10 @@ fun EntryLayananScreen(
                 .verticalScroll(rememberScrollState())
                 .fillMaxWidth()
         )
+    }
+
+    if (statusSimpan is StatusProses.Success) {
+        DialogBerhasil(pesan = stringResource(R.string.pesan_layanan_disimpan), onSelesai = navigateBack)
     }
 }
 
