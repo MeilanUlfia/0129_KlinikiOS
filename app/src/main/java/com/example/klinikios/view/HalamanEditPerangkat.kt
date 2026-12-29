@@ -12,6 +12,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.klinikios.R
 import com.example.klinikios.uicontroller.route.DestinasiEditPerangkat
 import com.example.klinikios.viewmodel.EditPerangkatViewModel
 import com.example.klinikios.viewmodel.PenyediaViewModel
@@ -34,7 +35,6 @@ fun EditPerangkatScreen(
 
     LaunchedEffect(statusMuat, statusSimpan) {
         when {
-            statusSimpan is StatusProses.Success -> navigateBack()
             statusSimpan is StatusProses.SesiBerakhir || statusMuat is StatusMuat.SesiBerakhir -> navigateToLogin()
         }
     }
@@ -69,5 +69,9 @@ fun EditPerangkatScreen(
                     .fillMaxWidth()
             )
         }
+    }
+
+    if (statusSimpan is StatusProses.Success) {
+        DialogBerhasil(pesan = stringResource(R.string.pesan_perangkat_disimpan), onSelesai = navigateBack)
     }
 }

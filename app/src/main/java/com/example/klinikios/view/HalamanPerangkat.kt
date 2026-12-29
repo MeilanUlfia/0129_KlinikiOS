@@ -148,6 +148,13 @@ fun PerangkatScreen(
             onTutup = viewModel::selesaiHapus
         )
     }
+    if (statusHapus is StatusProses.Success) {
+        DialogPesan(
+            judulRes = R.string.berhasil,
+            pesan = stringResource(R.string.pesan_perangkat_dihapus),
+            onTutup = viewModel::selesaiHapus
+        )
+    }
 }
 
 // Kolom pencarian nama model dan pilihan filter kategori
