@@ -7,11 +7,23 @@
     <dimen name="padding_extra_large">32dp</dimen>
 
     <!-- Ukuran komponen -->
-    <dimen name="card_elevation">2dp</dimen>
+    <dimen name="card_elevation">0dp</dimen>
     <dimen name="progress_size">24dp</dimen>
     <dimen name="progress_stroke">2dp</dimen>
     <dimen name="ikon_besar">72dp</dimen>
     <dimen name="ikon_menu">40dp</dimen>
     <dimen name="ruang_fab">88dp</dimen>
     <dimen name="tinggi_foto">220dp</dimen>
+    <dimen name="ikon_merek">72dp</dimen>
+    <dimen name="ikon_merek_isi">40dp</dimen>
+    <dimen name="ikon_kotak">44dp</dimen>
+    <dimen name="ikon_kotak_isi">24dp</dimen>
+    <dimen name="garis_terpilih">2dp</dimen>
+
+    <!-- Sudut membulat -->
+    <dimen name="sudut_ekstra_kecil">8dp</dimen>
+    <dimen name="sudut_kecil">12dp</dimen>
+    <dimen name="sudut_sedang">16dp</dimen>
+    <dimen name="sudut_besar">20dp</dimen>
+    <dimen name="sudut_ekstra_besar">28dp</dimen>
 </resources>

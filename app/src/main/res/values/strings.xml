@@ -196,6 +196,7 @@
     <string name="terjadi_kesalahan">Terjadi kesalahan, silakan coba lagi</string>
     <string name="data_tidak_ditemukan">Data tidak ditemukan</string>
     <string name="semua">Semua</string>
+    <string name="semua_jumlah">Semua (%1$d)</string>
     <string name="format_rupiah">Rp%1$s</string>
     <string name="btn_tambah">Tambah</string>
     <string name="btn_simpan">Simpan</string>
