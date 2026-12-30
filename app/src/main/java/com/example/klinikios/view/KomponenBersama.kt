@@ -147,16 +147,52 @@ fun ErrorScreen(
 // Pesan untuk daftar kosong atau pencarian tanpa hasil
 @Composable
 fun PesanKosong(modifier: Modifier = Modifier) {
-    Box(
+    Column(
         modifier = modifier
             .fillMaxSize()
             .padding(dimensionResource(R.dimen.padding_extra_large)),
-        contentAlignment = Alignment.Center
+        verticalArrangement = Arrangement.spacedBy(
+            dimensionResource(R.dimen.padding_medium),
+            Alignment.CenterVertically
+        ),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        Box(
+            modifier = Modifier
+                .size(dimensionResource(R.dimen.ikon_kosong))
+                .background(MaterialTheme.colorScheme.surfaceVariant, CircleShape),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = Icons.Default.Search,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(dimensionResource(R.dimen.ikon_merek_isi))
+            )
+        }
         Text(
             text = stringResource(R.string.data_tidak_ditemukan),
             style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center
+        )
+    }
+}
+
+// Kotak ikon kecil berwarna biru muda untuk kartu daftar
+@Composable
+fun IkonKotak(ikon: ImageVector, modifier: Modifier = Modifier) {
+    Box(
+        modifier = modifier
+            .size(dimensionResource(R.dimen.ikon_kotak))
+            .background(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.shapes.small),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            imageVector = ikon,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(dimensionResource(R.dimen.ikon_kotak_isi))
         )
     }
 }
