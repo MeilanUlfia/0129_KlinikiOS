@@ -1,34 +1,51 @@
 package com.example.klinikios.ui.theme
 
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.dimensionResource
+import com.example.klinikios.R
 
 private val LightColorScheme = lightColorScheme(
     primary = Biru,
-    onPrimary = Color.White,
+    onPrimary = Putih,
     primaryContainer = BiruMuda,
     onPrimaryContainer = BiruTua,
-    secondary = AbuBiru,
-    secondaryContainer = AbuBiruMuda,
+    secondary = GrafitMuda,
+    onSecondary = Putih,
+    secondaryContainer = AbuPemisah,
+    onSecondaryContainer = Grafit,
     background = LatarTerang,
-    surface = Color.White,
-    surfaceVariant = PermukaanBiru4,
-    onSurfaceVariant = TeksAbu,
-    surfaceContainerLowest = Color.White,
-    surfaceContainerLow = PermukaanBiru1,
-    surfaceContainer = PermukaanBiru2,
-    surfaceContainerHigh = PermukaanBiru3,
-    surfaceContainerHighest = PermukaanBiru4
+    onBackground = Grafit,
+    surface = Putih,
+    onSurface = Grafit,
+    surfaceVariant = AbuPemisah,
+    onSurfaceVariant = AbuTeks,
+    surfaceContainerLowest = Putih,
+    surfaceContainerLow = Permukaan1,
+    surfaceContainer = Permukaan2,
+    surfaceContainerHigh = Permukaan3,
+    surfaceContainerHighest = AbuPemisah,
+    outline = AbuGaris,
+    outlineVariant = AbuPemisah,
+    error = MerahGalat
 )
 
-// Tema aplikasi selalu terang dengan warna tetap, tidak mengikuti mode gelap perangkat
+// Tema aplikasi selalu terang dengan warna tetap dan sudut membulat dari dimens
 @Composable
 fun KlinikiOSTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = LightColorScheme,
         typography = Typography,
+        shapes = Shapes(
+            extraSmall = RoundedCornerShape(dimensionResource(R.dimen.sudut_ekstra_kecil)),
+            small = RoundedCornerShape(dimensionResource(R.dimen.sudut_kecil)),
+            medium = RoundedCornerShape(dimensionResource(R.dimen.sudut_sedang)),
+            large = RoundedCornerShape(dimensionResource(R.dimen.sudut_besar)),
+            extraLarge = RoundedCornerShape(dimensionResource(R.dimen.sudut_ekstra_besar))
+        ),
         content = content
     )
 }
