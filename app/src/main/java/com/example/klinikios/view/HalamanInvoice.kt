@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -114,38 +116,44 @@ fun ItemInvoice(invoice: DataInvoice, onClick: () -> Unit, modifier: Modifier = 
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = dimensionResource(R.dimen.card_elevation))
     ) {
-        Column(
+        Row(
             modifier = Modifier.padding(dimensionResource(R.dimen.padding_medium)),
-            verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_extra_small))
+            horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_medium))
         ) {
-            Text(
-                text = invoice.noInvoice,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold
-            )
-            Text(text = invoice.namaPelanggan, style = MaterialTheme.typography.bodyMedium)
-            Text(
-                text = stringResource(R.string.format_perangkat_layanan, invoice.namaPerangkat, invoice.namaLayanan),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            IkonKotak(ikon = Icons.Default.ShoppingCart)
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_extra_small))
+            ) {
                 Text(
-                    text = teksRupiah(invoice.total),
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.weight(1f)
+                    text = invoice.noInvoice,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold
                 )
-                if (invoice.tanggalDiperbarui != null) {
-                    LabelKecil(teks = stringResource(R.string.invoice_diperbarui))
+                Text(text = invoice.namaPelanggan, style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    text = stringResource(R.string.format_perangkat_layanan, invoice.namaPerangkat, invoice.namaLayanan),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = teksRupiah(invoice.total),
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.weight(1f)
+                    )
+                    if (invoice.tanggalDiperbarui != null) {
+                        LabelKecil(teks = stringResource(R.string.invoice_diperbarui))
+                    }
                 }
+                Text(
+                    text = teksTanggal(invoice.tanggalTerbit),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
-            Text(
-                text = teksTanggal(invoice.tanggalTerbit),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
         }
     }
 }

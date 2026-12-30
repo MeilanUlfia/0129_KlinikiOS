@@ -1,21 +1,19 @@
 package com.example.klinikios.view
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Build
+import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -133,19 +131,7 @@ fun KartuBuatPengaduan(onClick: () -> Unit, modifier: Modifier = Modifier) {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_medium))
             ) {
-                Box(
-                    modifier = Modifier
-                        .size(dimensionResource(R.dimen.ikon_kotak))
-                        .background(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.shapes.small),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Build,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(dimensionResource(R.dimen.ikon_kotak_isi))
-                    )
-                }
+                IkonKotak(ikon = Icons.Default.Build)
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = stringResource(R.string.judul_kartu_buat_pengaduan),
@@ -184,41 +170,47 @@ fun ItemPengaduan(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = dimensionResource(R.dimen.card_elevation))
     ) {
-        Column(
+        Row(
             modifier = Modifier.padding(dimensionResource(R.dimen.padding_medium)),
-            verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_extra_small))
+            horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_medium))
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            IkonKotak(ikon = Icons.Default.Phone)
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_extra_small))
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = pengaduan.namaModel,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.weight(1f)
+                    )
+                    LabelStatus(status = pengaduan.status)
+                }
+                if (tampilkanPelanggan) {
+                    Text(
+                        text = pengaduan.namaPelanggan,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.Medium
+                    )
+                }
                 Text(
-                    text = pengaduan.namaModel,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.weight(1f)
-                )
-                LabelStatus(status = pengaduan.status)
-            }
-            if (tampilkanPelanggan) {
-                Text(
-                    text = pengaduan.namaPelanggan,
+                    text = pengaduan.keluhan,
                     style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.Medium
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
                 )
-            }
-            Text(
-                text = pengaduan.keluhan,
-                style = MaterialTheme.typography.bodyMedium,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
-            )
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = teksTanggal(pengaduan.tanggalPengaduan),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.weight(1f)
-                )
-                if (pengaduan.invoiceDiperbarui) {
-                    LabelKecil(teks = stringResource(R.string.invoice_diperbarui))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = teksTanggal(pengaduan.tanggalPengaduan),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.weight(1f)
+                    )
+                    if (pengaduan.invoiceDiperbarui) {
+                        LabelKecil(teks = stringResource(R.string.invoice_diperbarui))
+                    }
                 }
             }
         }
