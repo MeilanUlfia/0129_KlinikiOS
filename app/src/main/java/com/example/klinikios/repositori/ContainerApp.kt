@@ -21,6 +21,7 @@ import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import java.io.IOException
 
+// Daftar repository yang disediakan untuk seluruh aplikasi
 interface ContainerApp {
     val repositoryAuth: RepositoryAuth
     val repositoryPerangkat: RepositoryPerangkat
@@ -31,6 +32,7 @@ interface ContainerApp {
     val repositoryInvoiceTersimpan: RepositoryInvoiceTersimpan
 }
 
+// Container yang membuat Retrofit, OkHttp, DataStore, dan semua repository
 class DefaultContainerApp(context: Context) : ContainerApp {
 
     // Alamat backend diambil dari build.gradle.kts

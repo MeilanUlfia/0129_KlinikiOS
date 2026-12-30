@@ -11,6 +11,7 @@ import com.example.klinikios.modeldata.ResponseApi
 import kotlinx.coroutines.flow.Flow
 import retrofit2.Response
 
+// Sumber data autentikasi dan sesi login untuk ViewModel
 interface RepositoryAuth {
     val pengguna: Flow<DataPengguna>
     suspend fun sudahLogin(): Boolean
@@ -27,6 +28,7 @@ interface RepositoryAuth {
     suspend fun logout()
 }
 
+// Repository autentikasi yang memanggil REST API dan menyimpan token di DataStore
 class JaringanRepositoryAuth(
     private val serviceApiAuth: ServiceApiAuth,
     private val sesiLogin: SesiLogin
