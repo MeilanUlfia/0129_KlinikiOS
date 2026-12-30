@@ -12,9 +12,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
@@ -36,6 +38,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
@@ -62,6 +65,35 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
+
+// Tanda merek Klinik iOS: ikon servis di dalam kotak bersudut dan nama aplikasi
+@Composable
+fun TandaMerek(modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_medium)),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Box(
+            modifier = Modifier
+                .size(dimensionResource(R.dimen.ikon_merek))
+                .background(MaterialTheme.colorScheme.primary, MaterialTheme.shapes.large),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = Icons.Default.Build,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onPrimary,
+                modifier = Modifier.size(dimensionResource(R.dimen.ikon_merek_isi))
+            )
+        }
+        Text(
+            text = stringResource(R.string.app_name),
+            style = MaterialTheme.typography.headlineMedium,
+            color = MaterialTheme.colorScheme.onBackground
+        )
+    }
+}
 
 // Tampilan saat data sedang dimuat
 @Composable
@@ -157,7 +189,7 @@ fun LabelKecil(teks: String, modifier: Modifier = Modifier) {
         fontWeight = FontWeight.SemiBold,
         color = MaterialTheme.colorScheme.onPrimaryContainer,
         modifier = modifier
-            .background(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.shapes.small)
+            .background(MaterialTheme.colorScheme.primaryContainer, CircleShape)
             .padding(
                 horizontal = dimensionResource(R.dimen.padding_small),
                 vertical = dimensionResource(R.dimen.padding_extra_small)
@@ -165,22 +197,25 @@ fun LabelKecil(teks: String, modifier: Modifier = Modifier) {
     )
 }
 
+// Pasangan warna teks dan latar untuk setiap status pengaduan
+fun warnaStatus(status: String): Pair<Color, Color> = when (status) {
+    StatusPengaduan.BISA_DITANGANI -> StatusBisaDitangani to StatusBisaDitanganiLatar
+    StatusPengaduan.PERLU_CEK_LANGSUNG -> StatusPerluCek to StatusPerluCekLatar
+    StatusPengaduan.TIDAK_BISA_DITANGANI -> StatusTidakBisa to StatusTidakBisaLatar
+    else -> StatusDiadukan to StatusDiadukanLatar
+}
+
 // Label status pengaduan dengan warna yang sama di semua halaman
 @Composable
 fun LabelStatus(status: String, modifier: Modifier = Modifier) {
-    val (warnaTeks, warnaLatar) = when (status) {
-        StatusPengaduan.BISA_DITANGANI -> StatusBisaDitangani to StatusBisaDitanganiLatar
-        StatusPengaduan.PERLU_CEK_LANGSUNG -> StatusPerluCek to StatusPerluCekLatar
-        StatusPengaduan.TIDAK_BISA_DITANGANI -> StatusTidakBisa to StatusTidakBisaLatar
-        else -> StatusDiadukan to StatusDiadukanLatar
-    }
+    val (warnaTeks, warnaLatar) = warnaStatus(status)
     Text(
         text = status,
         style = MaterialTheme.typography.labelMedium,
         fontWeight = FontWeight.SemiBold,
         color = warnaTeks,
         modifier = modifier
-            .background(warnaLatar, MaterialTheme.shapes.small)
+            .background(warnaLatar, CircleShape)
             .padding(
                 horizontal = dimensionResource(R.dimen.padding_small),
                 vertical = dimensionResource(R.dimen.padding_extra_small)
@@ -424,7 +459,7 @@ fun NavigasiBawah(
     onPilih: (String) -> Unit
 ) {
     if (menu.size < 2) return
-    NavigationBar {
+    NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
         menu.forEach { item ->
             NavigationBarItem(
                 selected = ruteAktif == item.route,
