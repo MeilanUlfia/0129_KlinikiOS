@@ -23,6 +23,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
@@ -169,7 +170,18 @@ fun IsiInvoice(invoice: DataInvoice, modifier: Modifier = Modifier) {
                 BarisBiaya(labelRes = R.string.biaya_jasa, nominal = invoice.biayaJasa)
                 BarisBiaya(labelRes = R.string.harga_sparepart, nominal = invoice.hargaSparepart)
                 HorizontalDivider()
-                BarisBiaya(labelRes = R.string.total, nominal = invoice.total, tebal = true)
+                Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = stringResource(R.string.total),
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Text(
+                        text = teksRupiah(invoice.total),
+                        style = MaterialTheme.typography.headlineSmall,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                }
             }
         }
         val tanggalDiperbarui = invoice.tanggalDiperbarui
